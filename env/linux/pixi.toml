@@ -1,17 +1,11 @@
 [workspace]
 authors = ["Mike Smyth <Mike.M.Smyth@jpl.nasa.gov>"]
-channels = ["conda-forge", "/Users/smyth/afids-conda-package/afids-conda-channel"]
+channels = ["conda-forge", "fake-afids-conda-channel"]
 name = "build-pixi"
-platforms = ["osx-arm64"]
+platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
-
-[tasks.configure]
-cmd="pixi run ../../afids/configure --prefix=$CONDA_PREFIX CPPFLAGS=\"-I $CONDA_PREFIX/include/tirpc $CPPFLAGS\" --with-afids-test-data=$AFIDS_TEST_DATA --with-spice=$CONDA_PREFIX"
-
-[activation.env]
-AFIDS_TEST_DATA = "/Users/smyth/Afids/afids-test-data"
 
 [dependencies]
 git = ">=2.51.0,<3"
@@ -19,7 +13,9 @@ perl = ">=5.32.1,<5.33"
 patch = ">=2.8,<3"
 make = ">=4.4.1,<5"
 ncurses = ">=6.5,<7"
-compilers = ">=1.11.0,<2"
+gcc = ">=15.1.0,<15.2"
+gxx = ">=15.1.0,<15.2"
+gfortran = ">=15.1.0,<15.2"
 libtool = ">=2.5.4,<3"
 automake = ">=1.17,<2"
 autoconf = ">=2.72,<3"
@@ -42,4 +38,3 @@ fftw = ">=3.3.10,<4"
 vicar-gdalplugin = ">=1.13,<2"
 gnuplot = ">=5.4.10,<6"
 libtirpc = ">=1.3.7,<2"
-spice = ">=67.0,<68"

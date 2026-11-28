@@ -3,7 +3,7 @@ environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
-    - url: file:///Users/smyth/afids-conda-package/afids-conda-channel/
+    - url: file://fake-afids-conda-channel/
     packages:
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/autoconf-2.72-pl5321hd3c70e0_1.conda
@@ -235,17 +235,17 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/xorg-libxdmcp-1.1.5-hd74edd7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.1-h8359307_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-h6491c7d_2.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/noarch/afids-data-1.12-h4616a5c_0.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/noarch/tkheader-8.6-h4616a5c_0.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/afids-carto-1.06-h60d57d3_0.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/itcl-4.2.2-h60d57d3_3.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/spice-67.0-h60d57d3_3.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/tix-8.4.3-h60d57d3_4.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/vicar-1.14-h60d57d3_0.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/vicar-gdalplugin-1.13-h60d57d3_0.conda
-      - conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/vicar-rtl-1.11-h60d57d3_0.conda
+      - conda: fake-afids-conda-channel/noarch/afids-data-1.12-h4616a5c_0.conda
+      - conda: fake-afids-conda-channel/noarch/tkheader-8.6-h4616a5c_0.conda
+      - conda: fake-afids-conda-channel/osx-arm64/afids-carto-1.06-h60d57d3_0.conda
+      - conda: fake-afids-conda-channel/osx-arm64/itcl-4.2.2-h60d57d3_3.conda
+      - conda: fake-afids-conda-channel/osx-arm64/spice-67.0-h60d57d3_3.conda
+      - conda: fake-afids-conda-channel/osx-arm64/tix-8.4.3-h60d57d3_4.conda
+      - conda: fake-afids-conda-channel/osx-arm64/vicar-1.14-h60d57d3_0.conda
+      - conda: fake-afids-conda-channel/osx-arm64/vicar-gdalplugin-1.13-h60d57d3_0.conda
+      - conda: fake-afids-conda-channel/osx-arm64/vicar-rtl-1.11-h60d57d3_0.conda
 packages:
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/afids-carto-1.06-h60d57d3_0.conda
+- conda: fake-afids-conda-channel/osx-arm64/afids-carto-1.06-h60d57d3_0.conda
   subdir: osx-arm64
   sha256: a8e118f9224c19ec2157967f157454627705591936d115bad57ce4dcc62c9028
   md5: 8c8e21cd03ff483f0fcf4a937eb1b930
@@ -256,15 +256,15 @@ packages:
   - libgfortran
   - libgfortran5 >=15.1.0
   - gsl >=2.8,<2.9.0a0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: BSD-3-Clause
   size: 235616
   timestamp: 1759450415807
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/noarch/afids-data-1.12-h4616a5c_0.conda
+- conda: fake-afids-conda-channel/noarch/afids-data-1.12-h4616a5c_0.conda
   subdir: noarch
   sha256: 5c623777b95f167bce6b58aa39519a338d2c2af8d103aacd0f29faa2b162a4f3
   md5: db2ba635dcc5204d30ae42b3e40fa1c6
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: BSD-3-Clause
   size: 92128953
   timestamp: 1759166906442
@@ -1216,7 +1216,7 @@ packages:
   license_family: MIT
   size: 819937
   timestamp: 1680649567633
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/itcl-4.2.2-h60d57d3_3.conda
+- conda: fake-afids-conda-channel/osx-arm64/itcl-4.2.2-h60d57d3_3.conda
   subdir: osx-arm64
   sha256: becf29950f3bc51f2b99cf86a057ee850747232d1a3198f29f34fe35fd901e16
   md5: 102769ac20d225eb896dfade83b2a2b0
@@ -1231,7 +1231,7 @@ packages:
   - tk >=8.6.13,<8.7.0a0
   - xorg-libx11 >=1.8.12,<2.0a0
   - xorg-libxau >=1.0.12,<2.0a0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: LicenseRef-itcl
   size: 141835
   timestamp: 1759430647797
@@ -2928,11 +2928,11 @@ packages:
   license_family: MIT
   size: 166201
   timestamp: 1751348813679
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/spice-67.0-h60d57d3_3.conda
+- conda: fake-afids-conda-channel/osx-arm64/spice-67.0-h60d57d3_3.conda
   subdir: osx-arm64
   sha256: 99fe80db8da0e25638918093a6a856d07eac1e4ff353b923ae7cd91824b72266
   md5: 1d5d538acb45b5347029020356ddc138
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: LicenseRef-spice
   size: 5242
   timestamp: 1759519793275
@@ -2990,7 +2990,7 @@ packages:
   license_family: MIT
   size: 3594660
   timestamp: 1758225219930
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/tix-8.4.3-h60d57d3_4.conda
+- conda: fake-afids-conda-channel/osx-arm64/tix-8.4.3-h60d57d3_4.conda
   subdir: osx-arm64
   sha256: 682907b702cb09ac4d80fc714a6e937271ebfff7360cbf404f96ca1921b82edf
   md5: f77c3d6892170a9c39e057c696b85048
@@ -3005,7 +3005,7 @@ packages:
   - xorg-libxdmcp >=1.1.5,<2.0a0
   - tk >=8.6.13,<8.7.0a0
   - xorg-libx11 >=1.8.12,<2.0a0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: LicenseRef-tix
   size: 216680
   timestamp: 1759432122571
@@ -3019,13 +3019,13 @@ packages:
   license_family: BSD
   size: 3125538
   timestamp: 1748388189063
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/noarch/tkheader-8.6-h4616a5c_0.conda
+- conda: fake-afids-conda-channel/noarch/tkheader-8.6-h4616a5c_0.conda
   subdir: noarch
   sha256: 306b84864723e10ca4bb121f629d0a79592e88585cfd5c834593e5a5870d9027
   md5: 650f96f0bb14bf4a9c6b786f3c440d7b
   depends:
   - tk ~=8.6.0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: BSD-3-Clause
   size: 578583
   timestamp: 1759429594891
@@ -3054,7 +3054,7 @@ packages:
   license_family: BSD
   size: 40625
   timestamp: 1715010029254
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/vicar-1.14-h60d57d3_0.conda
+- conda: fake-afids-conda-channel/osx-arm64/vicar-1.14-h60d57d3_0.conda
   subdir: osx-arm64
   sha256: 9af06887f2124122aa3beba34044b6030793fcf3fa54347664199ec59ec8f560
   md5: c6418f907bcba19f96058261ecdcb878
@@ -3065,11 +3065,11 @@ packages:
   - libgfortran5 >=15.1.0
   - libcxx >=21
   - ncurses >=6.5,<7.0a0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: BSD-3-Clause
   size: 1866470
   timestamp: 1759276457390
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/vicar-gdalplugin-1.13-h60d57d3_0.conda
+- conda: fake-afids-conda-channel/osx-arm64/vicar-gdalplugin-1.13-h60d57d3_0.conda
   subdir: osx-arm64
   sha256: 39fa6785eb2517ff8f0384830eff4a67c9d7beec484109fe6fea8cd96418befb
   md5: 7f9afa13e1ab59f2da36cc4cbef4cb1d
@@ -3082,11 +3082,11 @@ packages:
   - libexpat >=2.7.1,<3.0a0
   - libgdal-core >=3.11.4,<3.12.0a0
   - libgdal >=3.11.4,<3.12.0a0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: BSD-3-Clause
   size: 164792
   timestamp: 1759450451825
-- conda: /Users/smyth/afids-conda-package/afids-conda-channel/osx-arm64/vicar-rtl-1.11-h60d57d3_0.conda
+- conda: fake-afids-conda-channel/osx-arm64/vicar-rtl-1.11-h60d57d3_0.conda
   subdir: osx-arm64
   sha256: b1296ed9e0427d06f4494a6fc929700505d1ff8c433c8f551635e333dd7f6c82
   md5: 92007fcc5405a44cf2f43805d1e4b589
@@ -3096,7 +3096,7 @@ packages:
   - libgfortran
   - libgfortran5 >=15.1.0
   - ncurses >=6.5,<7.0a0
-  channel: file:///Users/smyth/afids-conda-package/afids-conda-channel
+  channel: file://fake-afids-conda-channel
   license: BSD-3-Clause
   size: 2238707
   timestamp: 1759168754055
