@@ -4,8 +4,8 @@
 #include "rpc_image.h"
 #include "mask_image.h"
 #include "memory_raster_image.h"
-#include <boost/range/iterator.hpp>
-#include <boost/foreach.hpp>
+#include <memory>
+#include <vector>
 
 #include <cmath>
 #include <cstring>
@@ -39,16 +39,16 @@ try{
 // empirical number, it shouldn't be so small that we are constantly
 // needing to read from disk, and it shouldn't be large enough that we
 // are exhausting memory.
-  boost::shared_ptr<VicarRasterImage> 
+  std::shared_ptr<VicarRasterImage> 
     raw_img(new VicarRasterImage(1, VicarFile::UPDATE, "INP", 500, 8));
   VicarRasterImage ref_img(2, VicarFile::READ, "INP", 500);
-  boost::shared_ptr<Dem> dem(new VicarDem(3, false));
-  boost::shared_ptr<RasterImage> lw(new VicarRasterImage(4));
+  std::shared_ptr<Dem> dem(new VicarDem(3, false));
+  std::shared_ptr<RasterImage> lw(new VicarRasterImage(4));
   MaskImage mask(lw);
   Rpc rpc = raw_img->vicar_file().rpc();
-  BOOST_FOREACH(int i, VicarArgument::arg<std::vector<int> >("RPC_LNUM_FIT"))
+  for(int i : VicarArgument::arg<std::vector<int> >("RPC_LNUM_FIT"))
     rpc.fit_line_numerator[i] = true;
-  BOOST_FOREACH(int i, VicarArgument::arg<std::vector<int> >("RPC_SNUM_FIT"))
+  for(int i : VicarArgument::arg<std::vector<int> >("RPC_SNUM_FIT"))
     rpc.fit_sample_numerator[i] = true;
 
   RpcImage new_proj(raw_img, rpc, dem, ref_img.map_info());

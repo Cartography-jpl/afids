@@ -1869,7 +1869,6 @@ am__aclocal_m4_deps = $(top_srcdir)/config/m4/ac_afids_data.m4 \
 	$(top_srcdir)/config/m4/ac_enable_debug.m4 \
 	$(top_srcdir)/config/m4/ac_expat.m4 \
 	$(top_srcdir)/config/m4/ac_fftw.m4 \
-	$(top_srcdir)/config/m4/ac_freetype.m4 \
 	$(top_srcdir)/config/m4/ac_gdal.m4 \
 	$(top_srcdir)/config/m4/ac_geos.m4 \
 	$(top_srcdir)/config/m4/ac_geotiff.m4 \
@@ -1880,12 +1879,10 @@ am__aclocal_m4_deps = $(top_srcdir)/config/m4/ac_afids_data.m4 \
 	$(top_srcdir)/config/m4/ac_hdfeos.m4 \
 	$(top_srcdir)/config/m4/ac_is_mac.m4 \
 	$(top_srcdir)/config/m4/ac_itcl.m4 \
-	$(top_srcdir)/config/m4/ac_jpeg.m4 \
 	$(top_srcdir)/config/m4/ac_ogdi.m4 \
 	$(top_srcdir)/config/m4/ac_openjpeg.m4 \
 	$(top_srcdir)/config/m4/ac_openssl.m4 \
 	$(top_srcdir)/config/m4/ac_perl_module.m4 \
-	$(top_srcdir)/config/m4/ac_png.m4 \
 	$(top_srcdir)/config/m4/ac_proj.m4 \
 	$(top_srcdir)/config/m4/ac_search_lib.m4 \
 	$(top_srcdir)/config/m4/ac_spice.m4 \
@@ -6000,9 +5997,6 @@ FFTW_LIBS = @FFTW_LIBS@
 FGREP = @FGREP@
 FILECMD = @FILECMD@
 FLIBS = @FLIBS@
-FREETYPE_CFLAGS = @FREETYPE_CFLAGS@
-FREETYPE_LIBS = @FREETYPE_LIBS@
-FREETYPE_PREFIX = @FREETYPE_PREFIX@
 GCOV = @GCOV@
 GDAL_CFLAGS = @GDAL_CFLAGS@
 GDAL_EXTRA_ARG = @GDAL_EXTRA_ARG@
@@ -6038,7 +6032,6 @@ INSTALL_PROGRAM = @INSTALL_PROGRAM@
 INSTALL_SCRIPT = @INSTALL_SCRIPT@
 INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
 ITCL_PREFIX = @ITCL_PREFIX@
-JPEG_PREFIX = @JPEG_PREFIX@
 LCOV = @LCOV@
 LD = @LD@
 LDFLAGS = @LDFLAGS@
@@ -6079,9 +6072,6 @@ PATH_SEPARATOR = @PATH_SEPARATOR@
 PKG_CONFIG = @PKG_CONFIG@
 PKG_CONFIG_LIBDIR = @PKG_CONFIG_LIBDIR@
 PKG_CONFIG_PATH = @PKG_CONFIG_PATH@
-PNG_CFLAGS = @PNG_CFLAGS@
-PNG_LIBS = @PNG_LIBS@
-PNG_PREFIX = @PNG_PREFIX@
 PROJ_CFLAGS = @PROJ_CFLAGS@
 PROJ_LIBS = @PROJ_LIBS@
 PROJ_PREFIX = @PROJ_PREFIX@

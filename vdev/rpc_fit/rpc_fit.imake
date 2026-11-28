@@ -16,7 +16,6 @@
 #define LIB_P2SUB
 #define LIB_TAE
 #define LIB_RTL
-#define LIB_BOOST
 #define LIB_BLITZ
 #define LIB_GEOCAL
 #define LIB_GSL

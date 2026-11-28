@@ -41,10 +41,8 @@ OS := $(shell uname -s)
 
 ifeq ($(OS),Darwin)
   PIXI_LOCK_DIR:=$(mkfile_dir)/osx
-  EXTRA_CONFIG=--with-spice=\$$CONDA_PREFIX
 else
   PIXI_LOCK_DIR:=$(mkfile_dir)/linux
-  EXTRA_CONFIG=
 endif
 
 $(ENV_DIR)/pixi.toml: $(PIXI_LOCK_DIR)/pixi.toml
@@ -74,7 +72,7 @@ endif
 # Add the "configure" pixi task. This depends on the local machine (source
 # path, test data), so it isn't kept in the committed pixi.toml.
 PIXI_TASK_COMMAND= (pixi task rm configure --manifest-path $(ENV_DIR) || true) && \
-  pixi task add configure "$(abspath $(mkfile_dir)/../configure) --prefix=\$$CONDA_PREFIX \"CPPFLAGS=-I \$$CONDA_PREFIX/include/tirpc \$$CPPFLAGS\" --with-afids-test-data=$(AFIDS_TEST_DATA) $(EXTRA_CONFIG)" --manifest-path $(ENV_DIR)
+  pixi task add configure "$(abspath $(mkfile_dir)/../configure) --prefix=\$$CONDA_PREFIX \"CPPFLAGS=-I \$$CONDA_PREFIX/include/tirpc \$$CPPFLAGS\" --with-afids-test-data=$(AFIDS_TEST_DATA) --with-spice=\$$CONDA_PREFIX" --manifest-path $(ENV_DIR)
 
 $(ENV_DIR): $(PIXI_FILE_DEPEND)
 	-rm -rf $(ENV_DIR)

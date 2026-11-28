@@ -12,5 +12,8 @@ The pixi build environment is set up from `env/` (see `env/README.md`), like geo
     pixi run make -j 20 all && pixi run make install
     pixi run make -j 20 check     # 136 tests
 
+The committed configure, Makefile.in and aclocal.m4 are generated: after changing configure.ac or an .am/.m4
+file, run `autoreconf` (no -f/-i) inside the env (autoconf 2.72, automake 1.17, libtool 2.5.4).
+
 `Test/asterlog.diff` fails ("SDattrinfo failed on coremetadata") if the afids-test-data git-lfs files
 haven't been pulled (`git lfs pull` in afids-test-data).

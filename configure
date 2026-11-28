@@ -774,18 +774,6 @@ HAVE_OPENSSL_TRUE
 OPENSSL_HOME
 OPENSSL_LIBS
 OPENSSL_CFLAGS
-BUILD_FREETYPE_FALSE
-BUILD_FREETYPE_TRUE
-HAVE_FREETYPE_FALSE
-HAVE_FREETYPE_TRUE
-FREETYPE_PREFIX
-FREETYPE_LIBS
-FREETYPE_CFLAGS
-BUILD_JPEG_FALSE
-BUILD_JPEG_TRUE
-HAVE_JPEG_FALSE
-HAVE_JPEG_TRUE
-JPEG_PREFIX
 BUILD_GEOTIFF_FALSE
 BUILD_GEOTIFF_TRUE
 HAVE_GEOTIFF_FALSE
@@ -800,13 +788,6 @@ HAVE_TIFF_TRUE
 TIFF_PREFIX
 TIFF_LIBS
 TIFF_CFLAGS
-BUILD_PNG_FALSE
-BUILD_PNG_TRUE
-HAVE_PNG_FALSE
-HAVE_PNG_TRUE
-PNG_PREFIX
-PNG_LIBS
-PNG_CFLAGS
 BUILD_FFTW_FALSE
 BUILD_FFTW_TRUE
 HAVE_FFTW_FALSE
@@ -985,7 +966,6 @@ am__tar
 AMTAR
 am__leading_dot
 SET_MAKE
-AWK
 mkdir_p
 MKDIR_P
 INSTALL_STRIP_PROGRAM
@@ -1034,6 +1014,7 @@ CPPFLAGS
 LDFLAGS
 CFLAGS
 CC
+AWK
 target_alias
 host_alias
 build_alias
@@ -1119,11 +1100,8 @@ with_hdfeos
 with_hdf4
 with_gnuplot
 with_fftw
-with_png
 with_tiff
 with_geotiff
-with_jpeg
-with_freetype
 with_openssl
 with_tcl
 with_gdal
@@ -1179,14 +1157,10 @@ HDFEOS_CFLAGS
 HDFEOS_LIBS
 FFTW_CFLAGS
 FFTW_LIBS
-PNG_CFLAGS
-PNG_LIBS
 TIFF_CFLAGS
 TIFF_LIBS
 GEOTIFF_CFLAGS
 GEOTIFF_LIBS
-FREETYPE_CFLAGS
-FREETYPE_LIBS
 OPENSSL_CFLAGS
 OPENSSL_LIBS
 GDAL_CFLAGS
@@ -1911,18 +1885,10 @@ Optional Packages:
                           (optional).
   --with-fftw[=DIR]       use fftw (default is yes if found) - it is possible
                           to specify the root directory for fftw (optional).
-  --with-png[=DIR]        use PNG (default is yes if found) - it is possible
-                          to specify the root directory for PNG (optional).
   --with-tiff[=DIR]       use Tiff (default is yes if found) - it is possible
                           to specify the root directory for Tiff (optional).
   --with-geotiff[=DIR]    use Geotiff (default is yes if found) - it is
                           possible to specify the root directory for Geotiff
-                          (optional).
-  --with-jpeg[=DIR]       use JPEG library (default is yes if found) - it is
-                          possible to specify the root directory for JPEG
-                          library (optional).
-  --with-freetype[=DIR]   use Freetype (default is yes if found) - it is
-                          possible to specify the root directory for Freetype
                           (optional).
   --with-openssl[=DIR]    use Openssl (default is yes if found) - it is
                           possible to specify the root directory for Openssl
@@ -2022,18 +1988,12 @@ Some influential environment variables:
   HDFEOS_LIBS linker flags for HDFEOS, overriding pkg-config
   FFTW_CFLAGS C compiler flags for FFTW, overriding pkg-config
   FFTW_LIBS   linker flags for FFTW, overriding pkg-config
-  PNG_CFLAGS  C compiler flags for PNG, overriding pkg-config
-  PNG_LIBS    linker flags for PNG, overriding pkg-config
   TIFF_CFLAGS C compiler flags for TIFF, overriding pkg-config
   TIFF_LIBS   linker flags for TIFF, overriding pkg-config
   GEOTIFF_CFLAGS
               C compiler flags for GEOTIFF, overriding pkg-config
   GEOTIFF_LIBS
               linker flags for GEOTIFF, overriding pkg-config
-  FREETYPE_CFLAGS
-              C compiler flags for FREETYPE, overriding pkg-config
-  FREETYPE_LIBS
-              linker flags for FREETYPE, overriding pkg-config
   OPENSSL_CFLAGS
               C compiler flags for OPENSSL, overriding pkg-config
   OPENSSL_LIBS
@@ -3726,6 +3686,54 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 
 
 
+
+for ac_prog in gawk mawk nawk awk
+do
+  # Extract the first word of "$ac_prog", so it can be a program name with args.
+set dummy $ac_prog; ac_word=$2
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
+printf %s "checking for $ac_word... " >&6; }
+if test ${ac_cv_prog_AWK+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) if test -n "$AWK"; then
+  ac_cv_prog_AWK="$AWK" # Let the user override the test.
+else
+as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
+for as_dir in $PATH
+do
+  IFS=$as_save_IFS
+  case $as_dir in #(((
+    '') as_dir=./ ;;
+    */) ;;
+    *) as_dir=$as_dir/ ;;
+  esac
+    for ac_exec_ext in '' $ac_executable_extensions; do
+  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
+    ac_cv_prog_AWK="$ac_prog"
+    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
+    break 2
+  fi
+done
+  done
+IFS=$as_save_IFS
+
+fi ;;
+esac
+fi
+AWK=$ac_cv_prog_AWK
+if test -n "$AWK"; then
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $AWK" >&5
+printf "%s\n" "$AWK" >&6; }
+else
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+fi
+
+
+  test -n "$AWK" && break
+done
 
 
 
@@ -6641,54 +6649,6 @@ fi
 fi
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $MKDIR_P" >&5
 printf "%s\n" "$MKDIR_P" >&6; }
-
-for ac_prog in gawk mawk nawk awk
-do
-  # Extract the first word of "$ac_prog", so it can be a program name with args.
-set dummy $ac_prog; ac_word=$2
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
-printf %s "checking for $ac_word... " >&6; }
-if test ${ac_cv_prog_AWK+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) if test -n "$AWK"; then
-  ac_cv_prog_AWK="$AWK" # Let the user override the test.
-else
-as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
-for as_dir in $PATH
-do
-  IFS=$as_save_IFS
-  case $as_dir in #(((
-    '') as_dir=./ ;;
-    */) ;;
-    *) as_dir=$as_dir/ ;;
-  esac
-    for ac_exec_ext in '' $ac_executable_extensions; do
-  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
-    ac_cv_prog_AWK="$ac_prog"
-    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
-    break 2
-  fi
-done
-  done
-IFS=$as_save_IFS
-
-fi ;;
-esac
-fi
-AWK=$ac_cv_prog_AWK
-if test -n "$AWK"; then
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $AWK" >&5
-printf "%s\n" "$AWK" >&6; }
-else
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-fi
-
-
-  test -n "$AWK" && break
-done
 
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether ${MAKE-make} sets \$(MAKE)" >&5
 printf %s "checking whether ${MAKE-make} sets \$(MAKE)... " >&6; }
@@ -11255,6 +11215,9 @@ printf "%s\n" "$ac_cv_path_EGREP_TRADITIONAL" >&6; }
 
 
 
+# Hoisted: AM_INIT_AUTOMAKE below expands it, and LT_INIT requires it
+# (else autoconf warns "AC_PROG_AWK was expanded before it was required").
+
 
 
 
@@ -11264,13 +11227,17 @@ printf "%s\n" "$ac_cv_path_EGREP_TRADITIONAL" >&6; }
 # but apparently hasn't been fixed. We work around this by checking if
 # the CXX program is actually on the system.
 
+# Only the program, the first word: AC_PROG_CXX may have added a flag
+# (e.g. "-std=gnu++11"), so with CXX given as a full path the file test
+# failed and the configure stopped.
+afids_cxx_prog=${CXX%% *}
 # First check for CXX directly, in case the file path was given
-if test -f "$CXX" && test -x "$CXX"; then
+if test -f "$afids_cxx_prog" && test -x "$afids_cxx_prog"; then
     HAVE_CXX=yes
 else
    # Then check on path
-   # Extract the first word of "$CXX", so it can be a program name with args.
-set dummy $CXX; ac_word=$2
+   # Extract the first word of "$afids_cxx_prog", so it can be a program name with args.
+set dummy $afids_cxx_prog; ac_word=$2
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
 printf %s "checking for $ac_word... " >&6; }
 if test ${ac_cv_prog_HAVE_CXX+y}
@@ -30771,9 +30738,24 @@ then :
   enableval=$enable_debug; if test "$enableval" = yes; then
   { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
 printf "%s\n" "yes" >&6; }
-  if test "x$CONDA_PREFIX" != x; then
-    CXXFLAGS="$DEBUG_CXXFLAGS"
+  # Use conda's debug flags when its compiler activation set them. A
+  # conda env without the activation (e.g. plain gcc/gxx packages) has
+  # CONDA_PREFIX but no DEBUG_CXXFLAGS, and would otherwise get no
+  # debug flags at all, so fall back to the gcc flags below.
+  #
+  # conda's activation also puts "-DNDEBUG -D_FORTIFY_SOURCE=2 -O2" in
+  # CPPFLAGS, and -DNDEBUG would turn off assert() in library headers.
+  # So use its DEBUG_CPPFLAGS instead (the same
+  # without -DNDEBUG, and -Og for -O2), or drop -DNDEBUG if those aren't
+  # set. -DBZ_DEBUG turns on Blitz's bounds checks, as in the gcc branch.
+  if test "x$CONDA_PREFIX" != x && test "x$DEBUG_CXXFLAGS" != x; then
+    CXXFLAGS="$DEBUG_CXXFLAGS -DBZ_DEBUG"
     CFLAGS="$DEBUG_CFLAGS"
+    if test "x$DEBUG_CPPFLAGS" != x; then
+      CPPFLAGS="$DEBUG_CPPFLAGS"
+    else
+      CPPFLAGS=`echo " $CPPFLAGS " | sed -e 's/ -DNDEBUG / /g' -e 's/^ //' -e 's/ $//'`
+    fi
 # There are some legitimate uses of mve in p1 that appear to violate the
 # bounds-check. This is because arrays are passed into fortran that have
 # negative indicies, which is allowed in fortran. So turn off the bound-check
@@ -30793,9 +30775,6 @@ else case e in #(
   e) { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
 printf "%s\n" "no" >&6; }
  enable_debug=no
-
-printf "%s\n" "#define BOOST_DISABLE_ASSERTS /**/" >>confdefs.h
-
  if test "$enable_code_coverage" = yes; then
    CXXFLAGS="-g -Wall"
    CFLAGS="-g -Wall"
@@ -38375,228 +38354,6 @@ fi
 
 
 # Guard against running twice
-if test "x$done_png" = "x"; then
-
-have_png="no"
-build_png="no"
-build_neededpng="no"
-want_png="no"
-if test "required" != "do_not_use"; then
-
-# Check whether --with-png was given.
-if test ${with_png+y}
-then :
-  withval=$with_png;
-    if test "$withval" = "no"; then
-        want_png="no"
-    elif test "$withval" = "yes"; then
-        want_png="yes"
-        ac_png_path=""
-    elif test "$withval" = "build"; then
-        if test "cannot_build" != "can_build"; then
-            as_fn_error $? "The \"build\" option is not supported in this particular package for --with-png" "$LINENO" 5
-        fi
-        want_png="yes"
-        build_png="yes"
-        ac_png_path="\${prefix}"
-    else
-        want_png="yes"
-        ac_png_path="$withval"
-    fi
-
-else case e in #(
-  e)
-    want_png="yes"
-    if test "cannot_build" = "can_build"; then
-      if test "default_search" = "default_build"; then
-        want_png="yes"
-        build_png="yes"
-        ac_png_path="\${prefix}"
-      elif test "default_search" != "default_search_not_thirdparty_all" -a "$THIRDPARTY" = "build"; then
-        want_png="yes"
-        build_png="yes"
-        ac_png_path="\${prefix}"
-      elif test "$THIRDPARTY" = "build_needed"; then
-        want_png="yes"
-        build_needed_png="yes"
-      fi
-    fi
-     ;;
-esac
-fi
-
-fi
-
-if test "x$want_png" = "xyes"; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for Png library" >&5
-printf %s "checking for Png library... " >&6; }
-        succeeded=no
-        if test "$ac_png_path" != ""; then
-	    PNG_PREFIX="$ac_png_path"
-            PNG_LIBS="-L$ac_png_path/lib -lpng"
-            PNG_CFLAGS="-I$ac_png_path/include"
-            succeeded=yes
-        else
-
-
-pkg_failed=no
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for libpng" >&5
-printf %s "checking for libpng... " >&6; }
-
-if test -n "$PNG_CFLAGS"; then
-    pkg_cv_PNG_CFLAGS="$PNG_CFLAGS"
- elif test -n "$PKG_CONFIG"; then
-    if test -n "$PKG_CONFIG" && \
-    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"libpng\""; } >&5
-  ($PKG_CONFIG --exists --print-errors "libpng") 2>&5
-  ac_status=$?
-  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
-  test $ac_status = 0; }; then
-  pkg_cv_PNG_CFLAGS=`$PKG_CONFIG --cflags "libpng" 2>/dev/null`
-		      test "x$?" != "x0" && pkg_failed=yes
-else
-  pkg_failed=yes
-fi
- else
-    pkg_failed=untried
-fi
-if test -n "$PNG_LIBS"; then
-    pkg_cv_PNG_LIBS="$PNG_LIBS"
- elif test -n "$PKG_CONFIG"; then
-    if test -n "$PKG_CONFIG" && \
-    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"libpng\""; } >&5
-  ($PKG_CONFIG --exists --print-errors "libpng") 2>&5
-  ac_status=$?
-  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
-  test $ac_status = 0; }; then
-  pkg_cv_PNG_LIBS=`$PKG_CONFIG --libs "libpng" 2>/dev/null`
-		      test "x$?" != "x0" && pkg_failed=yes
-else
-  pkg_failed=yes
-fi
- else
-    pkg_failed=untried
-fi
-
-
-
-if test $pkg_failed = yes; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-
-if $PKG_CONFIG --atleast-pkgconfig-version 0.20; then
-        _pkg_short_errors_supported=yes
-else
-        _pkg_short_errors_supported=no
-fi
-        if test $_pkg_short_errors_supported = yes; then
-	        PNG_PKG_ERRORS=`$PKG_CONFIG --short-errors --print-errors --cflags --libs "libpng" 2>&1`
-        else
-	        PNG_PKG_ERRORS=`$PKG_CONFIG --print-errors --cflags --libs "libpng" 2>&1`
-        fi
-	# Put the nasty error message in config.log where it belongs
-	echo "$PNG_PKG_ERRORS" >&5
-
-	succeeded=no
-elif test $pkg_failed = untried; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-	succeeded=no
-else
-	PNG_CFLAGS=$pkg_cv_PNG_CFLAGS
-	PNG_LIBS=$pkg_cv_PNG_LIBS
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
-	succeeded=yes
-fi
-  if test "$succeeded" = "yes"; then
-     if test -z "$PNG_PREFIX"; then
-        PNG_PREFIX=`$PKG_CONFIG --variable=prefix "libpng" 2>/dev/null`
-     fi
-  fi
-  if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
-       if test -e "$ac_path_tmp/include/png.h" && test -r "$ac_path_tmp/include/png.h"; then
-          PNG_PREFIX=$ac_path_tmp
-          PNG_CFLAGS="-I$ac_path_tmp/include/"
-          if test -e "$ac_path_tmp/lib/libpng.so"; then
-             PNG_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lpng"
-             succeeded=yes
-             break;
-          elif test -e "$ac_path_tmp/lib/libpng.dylib"; then
-             PNG_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lpng"
-             succeeded=yes
-             break;
-          elif test -e "$ac_path_tmp/lib64/libpng.so"; then
-             PNG_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lpng"
-             succeeded=yes
-             break;
-          elif test -e "$ac_path_tmp/lib64/libpng.dylib"; then
-             PNG_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lpng"
-             succeeded=yes
-             break;
-          fi
-       fi
-     done
-  fi
-
-        fi
-	if test "$succeeded" != "yes" -a "x$build_needed_png" == "xyes" ; then
-            build_png="yes"
-            ac_png_path="\${prefix}"
-	    PNG_PREFIX="$ac_png_path"
-            PNG_LIBS="-L$ac_png_path/lib -lpng"
-            PNG_CFLAGS="-I$ac_png_path/include"
-            succeeded=yes
-        fi
-
-        if test "$succeeded" != "yes" ; then
-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-        else
-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
-
-
-
-
-printf "%s\n" "#define HAVE_PNG /**/" >>confdefs.h
-
-                have_png="yes"
-        fi
-fi
- if test "$have_png" = "yes"; then
-  HAVE_PNG_TRUE=
-  HAVE_PNG_FALSE='#'
-else
-  HAVE_PNG_TRUE='#'
-  HAVE_PNG_FALSE=
-fi
-
- if test "$build_png" = "yes"; then
-  BUILD_PNG_TRUE=
-  BUILD_PNG_FALSE='#'
-else
-  BUILD_PNG_TRUE='#'
-  BUILD_PNG_FALSE=
-fi
-
-
-
-if test "required" = "required"; then
-  if test "$have_png" = "no"; then
-     as_fn_error $? "
-The PNG library is required by AFIDS. Try specifying
-location using --with-png if configure could't find the
-library. " "$LINENO" 5
-  fi
-fi
-
-done_png="yes"
-fi
-
-
-# Guard against running twice
 if test "x$done_tiff" = "x"; then
 
 have_tiff="no"
@@ -39037,350 +38794,6 @@ library. " "$LINENO" 5
 fi
 
 done_geotiff="yes"
-fi
-
-
-# Guard against running twice
-if test "x$done_jpeg" = "x"; then
-
-have_jpeg="no"
-build_jpeg="no"
-build_neededjpeg="no"
-want_jpeg="no"
-if test "required" != "do_not_use"; then
-
-# Check whether --with-jpeg was given.
-if test ${with_jpeg+y}
-then :
-  withval=$with_jpeg;
-    if test "$withval" = "no"; then
-        want_jpeg="no"
-    elif test "$withval" = "yes"; then
-        want_jpeg="yes"
-        ac_jpeg_path=""
-    elif test "$withval" = "build"; then
-        if test "cannot_build" != "can_build"; then
-            as_fn_error $? "The \"build\" option is not supported in this particular package for --with-jpeg" "$LINENO" 5
-        fi
-        want_jpeg="yes"
-        build_jpeg="yes"
-        ac_jpeg_path="\${prefix}"
-    else
-        want_jpeg="yes"
-        ac_jpeg_path="$withval"
-    fi
-
-else case e in #(
-  e)
-    want_jpeg="yes"
-    if test "cannot_build" = "can_build"; then
-      if test "default_search" = "default_build"; then
-        want_jpeg="yes"
-        build_jpeg="yes"
-        ac_jpeg_path="\${prefix}"
-      elif test "default_search" != "default_search_not_thirdparty_all" -a "$THIRDPARTY" = "build"; then
-        want_jpeg="yes"
-        build_jpeg="yes"
-        ac_jpeg_path="\${prefix}"
-      elif test "$THIRDPARTY" = "build_needed"; then
-        want_jpeg="yes"
-        build_needed_jpeg="yes"
-      fi
-    fi
-     ;;
-esac
-fi
-
-fi
-
-if test "x$want_jpeg" = "xyes"; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for JPEG library" >&5
-printf %s "checking for JPEG library... " >&6; }
-        succeeded=no
-        if test "$ac_jpeg_path" != ""; then
-            succeeded=yes
-	    JPEG_PREFIX="$ac_jpeg_path"
-        else
-            for ac_jpeg_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /usr /usr/local /opt /opt/local /sw ; do
-                  if test -e "$ac_jpeg_path_tmp/include/jpeglib.h" && test -r "$ac_jpeg_path_tmp/include/jpeglib.h"; then
-                    succeeded=yes
-	            JPEG_PREFIX="$ac_jpeg_path_tmp"
-                    break;
-                  fi
-            done
-        fi
-	if test "$succeeded" != "yes" -a "x$build_needed_jpeg" == "xyes" ; then
-            build_jpeg="yes"
-            ac_jpeg_path="\${prefix}"
-	    JPEG_PREFIX="$ac_jpeg_path"
-            succeeded=yes
-        fi
-
-        if test "$succeeded" != "yes" ; then
-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-        else
-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
-
-
-printf "%s\n" "#define HAVE_JPEG /**/" >>confdefs.h
-
-                have_jpeg="yes"
-        fi
-fi
- if test "$have_jpeg" = "yes"; then
-  HAVE_JPEG_TRUE=
-  HAVE_JPEG_FALSE='#'
-else
-  HAVE_JPEG_TRUE='#'
-  HAVE_JPEG_FALSE=
-fi
-
- if test "$build_jpeg" = "yes"; then
-  BUILD_JPEG_TRUE=
-  BUILD_JPEG_FALSE='#'
-else
-  BUILD_JPEG_TRUE='#'
-  BUILD_JPEG_FALSE=
-fi
-
-
-
-if test "required" = "required"; then
-  if test "$have_jpeg" = "no"; then
-     as_fn_error $? "
-The JPEG library library is required by AFIDS. Try specifying
-location using --with-jpeg if configure could't find the
-library. " "$LINENO" 5
-  fi
-fi
-
-
-done_jpeg="yes"
-fi
-
-
-# Guard against running twice
-if test "x$done_freetype" = "x"; then
-
-have_freetype="no"
-build_freetype="no"
-build_neededfreetype="no"
-want_freetype="no"
-if test "required" != "do_not_use"; then
-
-# Check whether --with-freetype was given.
-if test ${with_freetype+y}
-then :
-  withval=$with_freetype;
-    if test "$withval" = "no"; then
-        want_freetype="no"
-    elif test "$withval" = "yes"; then
-        want_freetype="yes"
-        ac_freetype_path=""
-    elif test "$withval" = "build"; then
-        if test "cannot_build" != "can_build"; then
-            as_fn_error $? "The \"build\" option is not supported in this particular package for --with-freetype" "$LINENO" 5
-        fi
-        want_freetype="yes"
-        build_freetype="yes"
-        ac_freetype_path="\${prefix}"
-    else
-        want_freetype="yes"
-        ac_freetype_path="$withval"
-    fi
-
-else case e in #(
-  e)
-    want_freetype="yes"
-    if test "cannot_build" = "can_build"; then
-      if test "default_search" = "default_build"; then
-        want_freetype="yes"
-        build_freetype="yes"
-        ac_freetype_path="\${prefix}"
-      elif test "default_search" != "default_search_not_thirdparty_all" -a "$THIRDPARTY" = "build"; then
-        want_freetype="yes"
-        build_freetype="yes"
-        ac_freetype_path="\${prefix}"
-      elif test "$THIRDPARTY" = "build_needed"; then
-        want_freetype="yes"
-        build_needed_freetype="yes"
-      fi
-    fi
-     ;;
-esac
-fi
-
-fi
-
-if test "x$want_freetype" = "xyes"; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for FREETYPE library" >&5
-printf %s "checking for FREETYPE library... " >&6; }
-        succeeded=no
-        if test "$ac_freetype_path" != ""; then
-            FREETYPE_LIBS="-L$ac_freetype_path/lib -lfreetype"
-            FREETYPE_CFLAGS="-I$ac_freetype_path/include"
-            FREETYPE_PREFIX="$ac_freetype_path"
-            succeeded=yes
-        else
-
-
-pkg_failed=no
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for freetype2" >&5
-printf %s "checking for freetype2... " >&6; }
-
-if test -n "$FREETYPE_CFLAGS"; then
-    pkg_cv_FREETYPE_CFLAGS="$FREETYPE_CFLAGS"
- elif test -n "$PKG_CONFIG"; then
-    if test -n "$PKG_CONFIG" && \
-    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"freetype2\""; } >&5
-  ($PKG_CONFIG --exists --print-errors "freetype2") 2>&5
-  ac_status=$?
-  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
-  test $ac_status = 0; }; then
-  pkg_cv_FREETYPE_CFLAGS=`$PKG_CONFIG --cflags "freetype2" 2>/dev/null`
-		      test "x$?" != "x0" && pkg_failed=yes
-else
-  pkg_failed=yes
-fi
- else
-    pkg_failed=untried
-fi
-if test -n "$FREETYPE_LIBS"; then
-    pkg_cv_FREETYPE_LIBS="$FREETYPE_LIBS"
- elif test -n "$PKG_CONFIG"; then
-    if test -n "$PKG_CONFIG" && \
-    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"freetype2\""; } >&5
-  ($PKG_CONFIG --exists --print-errors "freetype2") 2>&5
-  ac_status=$?
-  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
-  test $ac_status = 0; }; then
-  pkg_cv_FREETYPE_LIBS=`$PKG_CONFIG --libs "freetype2" 2>/dev/null`
-		      test "x$?" != "x0" && pkg_failed=yes
-else
-  pkg_failed=yes
-fi
- else
-    pkg_failed=untried
-fi
-
-
-
-if test $pkg_failed = yes; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-
-if $PKG_CONFIG --atleast-pkgconfig-version 0.20; then
-        _pkg_short_errors_supported=yes
-else
-        _pkg_short_errors_supported=no
-fi
-        if test $_pkg_short_errors_supported = yes; then
-	        FREETYPE_PKG_ERRORS=`$PKG_CONFIG --short-errors --print-errors --cflags --libs "freetype2" 2>&1`
-        else
-	        FREETYPE_PKG_ERRORS=`$PKG_CONFIG --print-errors --cflags --libs "freetype2" 2>&1`
-        fi
-	# Put the nasty error message in config.log where it belongs
-	echo "$FREETYPE_PKG_ERRORS" >&5
-
-	succeeded=no
-elif test $pkg_failed = untried; then
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-	succeeded=no
-else
-	FREETYPE_CFLAGS=$pkg_cv_FREETYPE_CFLAGS
-	FREETYPE_LIBS=$pkg_cv_FREETYPE_LIBS
-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
-	succeeded=yes
-fi
-  if test "$succeeded" = "yes"; then
-     if test -z "$FREETYPE_PREFIX"; then
-        FREETYPE_PREFIX=`$PKG_CONFIG --variable=prefix "freetype2" 2>/dev/null`
-     fi
-  fi
-  if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
-       if test -e "$ac_path_tmp/include/freetype2/freetype/freetype.h" && test -r "$ac_path_tmp/include/freetype2/freetype/freetype.h"; then
-          FREETYPE_PREFIX=$ac_path_tmp
-          FREETYPE_CFLAGS="-I$ac_path_tmp/include/freetype2/"
-          if test -e "$ac_path_tmp/lib/libfreetype.so"; then
-             FREETYPE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfreetype"
-             succeeded=yes
-             break;
-          elif test -e "$ac_path_tmp/lib/libfreetype.dylib"; then
-             FREETYPE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfreetype"
-             succeeded=yes
-             break;
-          elif test -e "$ac_path_tmp/lib64/libfreetype.so"; then
-             FREETYPE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfreetype"
-             succeeded=yes
-             break;
-          elif test -e "$ac_path_tmp/lib64/libfreetype.dylib"; then
-             FREETYPE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfreetype"
-             succeeded=yes
-             break;
-          fi
-       fi
-     done
-  fi
-
-        fi
-	if test "$succeeded" != "yes" -a "x$build_needed_freetype" == "xyes" ; then
-            build_freetype="yes"
-            ac_freetype_path="\${prefix}"
-            FREETYPE_LIBS="-L$ac_freetype_path/lib -lfreetype"
-            FREETYPE_CFLAGS="-I$ac_freetype_path/include"
-            FREETYPE_PREFIX="$ac_freetype_path"
-            succeeded=yes
-        fi
-
-        if test "$succeeded" != "yes" ; then
-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-        else
-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
-
-
-
-
-printf "%s\n" "#define HAVE_FREETYPE /**/" >>confdefs.h
-
-                have_freetype="yes"
-        fi
-fi
- if test "$have_freetype" = "yes"; then
-  HAVE_FREETYPE_TRUE=
-  HAVE_FREETYPE_FALSE='#'
-else
-  HAVE_FREETYPE_TRUE='#'
-  HAVE_FREETYPE_FALSE=
-fi
-
- if test "$build_freetype" = "yes"; then
-  BUILD_FREETYPE_TRUE=
-  BUILD_FREETYPE_FALSE='#'
-else
-  BUILD_FREETYPE_TRUE='#'
-  BUILD_FREETYPE_FALSE=
-fi
-
-
-
-if test "required" = "required"; then
-  if test "$have_freetype" = "no"; then
-     as_fn_error $? "
-The Freetype library is required by AFIDS. Try specifying
-location using --with-freetype if configure could't find the
-library. " "$LINENO" 5
-  fi
-fi
-
-
-done_freetype="yes"
 fi
 
 
@@ -42090,14 +41503,6 @@ if test -z "${BUILD_FFTW_TRUE}" && test -z "${BUILD_FFTW_FALSE}"; then
   as_fn_error $? "conditional \"BUILD_FFTW\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
-if test -z "${HAVE_PNG_TRUE}" && test -z "${HAVE_PNG_FALSE}"; then
-  as_fn_error $? "conditional \"HAVE_PNG\" was never defined.
-Usually this means the macro was only invoked conditionally." "$LINENO" 5
-fi
-if test -z "${BUILD_PNG_TRUE}" && test -z "${BUILD_PNG_FALSE}"; then
-  as_fn_error $? "conditional \"BUILD_PNG\" was never defined.
-Usually this means the macro was only invoked conditionally." "$LINENO" 5
-fi
 if test -z "${HAVE_TIFF_TRUE}" && test -z "${HAVE_TIFF_FALSE}"; then
   as_fn_error $? "conditional \"HAVE_TIFF\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
@@ -42112,22 +41517,6 @@ Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${BUILD_GEOTIFF_TRUE}" && test -z "${BUILD_GEOTIFF_FALSE}"; then
   as_fn_error $? "conditional \"BUILD_GEOTIFF\" was never defined.
-Usually this means the macro was only invoked conditionally." "$LINENO" 5
-fi
-if test -z "${HAVE_JPEG_TRUE}" && test -z "${HAVE_JPEG_FALSE}"; then
-  as_fn_error $? "conditional \"HAVE_JPEG\" was never defined.
-Usually this means the macro was only invoked conditionally." "$LINENO" 5
-fi
-if test -z "${BUILD_JPEG_TRUE}" && test -z "${BUILD_JPEG_FALSE}"; then
-  as_fn_error $? "conditional \"BUILD_JPEG\" was never defined.
-Usually this means the macro was only invoked conditionally." "$LINENO" 5
-fi
-if test -z "${HAVE_FREETYPE_TRUE}" && test -z "${HAVE_FREETYPE_FALSE}"; then
-  as_fn_error $? "conditional \"HAVE_FREETYPE\" was never defined.
-Usually this means the macro was only invoked conditionally." "$LINENO" 5
-fi
-if test -z "${BUILD_FREETYPE_TRUE}" && test -z "${BUILD_FREETYPE_FALSE}"; then
-  as_fn_error $? "conditional \"BUILD_FREETYPE\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${HAVE_OPENSSL_TRUE}" && test -z "${HAVE_OPENSSL_FALSE}"; then

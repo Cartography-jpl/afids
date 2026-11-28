@@ -36,3 +36,11 @@ compilers and everything else are unchanged.
 
 The osx files came from the earlier pixi-env/osx, and haven't been checked against the current
 afids channel. Note that on the Mac there are lots of failed unit tests, with sigsegv.
+
+**Dependency cleanup (2026-11-28).** `boost` and `blas` were removed from both manifests; afids doesn't use
+either (gsl still brings in libcblas, which afids-carto links). boost is still in the lock files, only because
+vicar-gdalplugin depends on it; once a vicar-gdalplugin without boost is in the afids channel, `pixi update
+vicar-gdalplugin` (in the environment) and `make update-lock` drop it. `spice` was added to the linux manifest
+(the osx one already had it), and the configure task passes `--with-spice=$CONDA_PREFIX`: before this the linux
+build silently used the system cspice in /opt/afids_support. afids-xvd isn't in the environment, so configure
+still finds the system one in /opt/afids if it is there (it is optional, only used in setup_afids_env).
