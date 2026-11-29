@@ -35619,6 +35619,24 @@ fi
      if test -z "$VICAR_RTL_PREFIX"; then
         VICAR_RTL_PREFIX=`$PKG_CONFIG --variable=prefix "vicar-rtl" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $VICAR_RTL_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $VICAR_RTL_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) VICAR_RTL_LIBS="$VICAR_RTL_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -36218,6 +36236,24 @@ fi
      if test -z "$GSL_PREFIX"; then
         GSL_PREFIX=`$PKG_CONFIG --variable=prefix "gsl" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $GSL_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $GSL_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) GSL_LIBS="$GSL_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -36461,6 +36497,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$CARTO_PREFIX"; then
         CARTO_PREFIX=`$PKG_CONFIG --variable=prefix "carto" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $CARTO_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $CARTO_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) CARTO_LIBS="$CARTO_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -37082,6 +37136,24 @@ fi
      if test -z "$SPICE_PREFIX"; then
         SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $SPICE_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $SPICE_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) SPICE_LIBS="$SPICE_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -37205,6 +37277,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$SPICE_PREFIX"; then
         SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $SPICE_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $SPICE_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) SPICE_LIBS="$SPICE_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -37507,6 +37597,24 @@ fi
      if test -z "$HDF4_PREFIX"; then
         HDF4_PREFIX=`$PKG_CONFIG --variable=prefix "hdf4" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $HDF4_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $HDF4_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) HDF4_LIBS="$HDF4_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -37627,6 +37735,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$HDF4_PREFIX"; then
         HDF4_PREFIX=`$PKG_CONFIG --variable=prefix "hdf4" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $HDF4_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $HDF4_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) HDF4_LIBS="$HDF4_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -37762,6 +37888,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$SZLIB_PREFIX"; then
         SZLIB_PREFIX=`$PKG_CONFIG --variable=prefix "szlib" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $SZLIB_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $SZLIB_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) SZLIB_LIBS="$SZLIB_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -37964,6 +38108,24 @@ fi
      if test -z "$HDFEOS_PREFIX"; then
         HDFEOS_PREFIX=`$PKG_CONFIG --variable=prefix "hdfeos" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $HDFEOS_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $HDFEOS_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) HDFEOS_LIBS="$HDFEOS_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -38085,6 +38247,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$HDFEOS_PREFIX"; then
         HDFEOS_PREFIX=`$PKG_CONFIG --variable=prefix "hdfeos" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $HDFEOS_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $HDFEOS_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) HDFEOS_LIBS="$HDFEOS_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -38638,6 +38818,24 @@ fi
      if test -z "$FFTW_PREFIX"; then
         FFTW_PREFIX=`$PKG_CONFIG --variable=prefix "fftw3" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $FFTW_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $FFTW_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) FFTW_LIBS="$FFTW_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -38875,6 +39073,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$TIFF_PREFIX"; then
         TIFF_PREFIX=`$PKG_CONFIG --variable=prefix "libtiff" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $TIFF_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $TIFF_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) TIFF_LIBS="$TIFF_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -39115,6 +39331,24 @@ fi
      if test -z "$GEOTIFF_PREFIX"; then
         GEOTIFF_PREFIX=`$PKG_CONFIG --variable=prefix "libgeotiff" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $GEOTIFF_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $GEOTIFF_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) GEOTIFF_LIBS="$GEOTIFF_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -39353,6 +39587,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$OPENSSL_PREFIX"; then
         OPENSSL_PREFIX=`$PKG_CONFIG --variable=prefix "openssl" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $OPENSSL_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $OPENSSL_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) OPENSSL_LIBS="$OPENSSL_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -39894,6 +40146,24 @@ fi
      if test -z "$GDAL_PREFIX"; then
         GDAL_PREFIX=`$PKG_CONFIG --variable=prefix "gdal" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $GDAL_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $GDAL_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) GDAL_LIBS="$GDAL_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -40219,6 +40489,24 @@ fi
      if test -z "$GEOS_PREFIX"; then
         GEOS_PREFIX=`$PKG_CONFIG --variable=prefix "geos" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $GEOS_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $GEOS_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) GEOS_LIBS="$GEOS_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -40455,6 +40743,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$OGDI_PREFIX"; then
         OGDI_PREFIX=`$PKG_CONFIG --variable=prefix "ogdi" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $OGDI_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $OGDI_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) OGDI_LIBS="$OGDI_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then
@@ -40695,6 +41001,24 @@ fi
      if test -z "$PROJ_PREFIX"; then
         PROJ_PREFIX=`$PKG_CONFIG --variable=prefix "proj" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $PROJ_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $PROJ_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) PROJ_LIBS="$PROJ_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -40934,6 +41258,24 @@ fi
      if test -z "$EXPAT_PREFIX"; then
         EXPAT_PREFIX=`$PKG_CONFIG --variable=prefix "expat" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $EXPAT_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $EXPAT_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) EXPAT_LIBS="$EXPAT_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
 
@@ -41172,6 +41514,24 @@ fi
   if test "$succeeded" = "yes"; then
      if test -z "$OPENJPEG_PREFIX"; then
         OPENJPEG_PREFIX=`$PKG_CONFIG --variable=prefix "libopenjp2" 2>/dev/null`
+     fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $OPENJPEG_LIBS; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $OPENJPEG_LIBS " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) OPENJPEG_LIBS="$OPENJPEG_LIBS -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
      fi
   fi
   if test "$succeeded" = "no"; then

@@ -19,6 +19,24 @@ AC_DEFUN([AC_SEARCH_LIB],
      if test -z "$[$1][_PREFIX]"; then
         [$1][_PREFIX]=`$PKG_CONFIG --variable=prefix "$2" 2>/dev/null`
      fi
+     # pkg-config files shouldn't have an rpath (it would be copied into
+     # everything linked downstream), so add one ourselves for each -L
+     # directory that isn't a system one. Not in a conda package build,
+     # where the conda compilers add -Wl,-rpath,$PREFIX/lib already.
+     if test "x$CONDA_BUILD" = x; then
+        for ac_flag_tmp in $[$1][_LIBS]; do
+           case "$ac_flag_tmp" in
+              -L/usr/lib|-L/usr/lib64|-L/lib|-L/lib64) ;;
+              -L*)
+                 ac_dir_tmp=`echo "$ac_flag_tmp" | sed 's/^-L//'`
+                 case " $[$1][_LIBS] " in
+                    *" -Wl,-rpath,$ac_dir_tmp "*) ;;
+                    *) [$1][_LIBS]="$[$1][_LIBS] -Wl,-rpath,$ac_dir_tmp" ;;
+                 esac
+                 ;;
+           esac
+        done
+     fi
   fi
   if test "$succeeded" = "no"; then
      AFIDS_SEARCH_DIRS([/opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw])
