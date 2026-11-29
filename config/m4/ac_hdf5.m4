@@ -41,7 +41,10 @@ if test "x$want_hdf5" = "xyes"; then
             HDF5_CFLAGS="-I$ac_hdf5_path/include"
             succeeded=yes
         else
-	    AC_SEARCH_LIB([HDF5], [hdf5], , [hdf5.h], ,
+	    # geocal uses the C++ API (hdf_file.h), so ask pkg-config for
+	    # the C++ and high level libraries too: hdf5.pc alone gives only
+	    # -lhdf5. Without their .pc files, the search below finds them.
+	    AC_SEARCH_LIB([HDF5], [hdf5_cpp hdf5_hl hdf5], , [hdf5.h], ,
                           [libhdf5_cpp], [-lhdf5_cpp -lhdf5_hl -lhdf5 -lz])
             HDF5HOME="$HDF5_PREFIX"
         fi

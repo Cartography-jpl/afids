@@ -17,7 +17,8 @@ AC_DEFUN([AC_SEARCH_LIB],
   PKG_CHECK_MODULES([$1], [$2], [succeeded=yes], [succeeded=no])
   if test "$succeeded" = "yes"; then
      if test -z "$[$1][_PREFIX]"; then
-        [$1][_PREFIX]=`$PKG_CONFIG --variable=prefix "$2" 2>/dev/null`
+        # The first module's prefix ($2 can list several modules).
+        [$1][_PREFIX]=`$PKG_CONFIG --variable=prefix "$2" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L

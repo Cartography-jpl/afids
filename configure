@@ -35617,7 +35617,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$VICAR_RTL_PREFIX"; then
-        VICAR_RTL_PREFIX=`$PKG_CONFIG --variable=prefix "vicar-rtl" 2>/dev/null`
+        # The first module's prefix (vicar-rtl can list several modules).
+        VICAR_RTL_PREFIX=`$PKG_CONFIG --variable=prefix "vicar-rtl" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -36234,7 +36235,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$GSL_PREFIX"; then
-        GSL_PREFIX=`$PKG_CONFIG --variable=prefix "gsl" 2>/dev/null`
+        # The first module's prefix (gsl can list several modules).
+        GSL_PREFIX=`$PKG_CONFIG --variable=prefix "gsl" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -36496,7 +36498,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$CARTO_PREFIX"; then
-        CARTO_PREFIX=`$PKG_CONFIG --variable=prefix "carto" 2>/dev/null`
+        # The first module's prefix (carto can list several modules).
+        CARTO_PREFIX=`$PKG_CONFIG --variable=prefix "carto" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -37134,7 +37137,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$SPICE_PREFIX"; then
-        SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null`
+        # The first module's prefix (spice can list several modules).
+        SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -37276,7 +37280,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$SPICE_PREFIX"; then
-        SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null`
+        # The first module's prefix (spice can list several modules).
+        SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -37595,7 +37600,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$HDF4_PREFIX"; then
-        HDF4_PREFIX=`$PKG_CONFIG --variable=prefix "hdf4" 2>/dev/null`
+        # The first module's prefix (hdf4 can list several modules).
+        HDF4_PREFIX=`$PKG_CONFIG --variable=prefix "hdf4" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -37734,7 +37740,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$HDF4_PREFIX"; then
-        HDF4_PREFIX=`$PKG_CONFIG --variable=prefix "hdf4" 2>/dev/null`
+        # The first module's prefix (hdf4 can list several modules).
+        HDF4_PREFIX=`$PKG_CONFIG --variable=prefix "hdf4" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -37887,7 +37894,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$SZLIB_PREFIX"; then
-        SZLIB_PREFIX=`$PKG_CONFIG --variable=prefix "szlib" 2>/dev/null`
+        # The first module's prefix (szlib can list several modules).
+        SZLIB_PREFIX=`$PKG_CONFIG --variable=prefix "szlib" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -38106,7 +38114,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$HDFEOS_PREFIX"; then
-        HDFEOS_PREFIX=`$PKG_CONFIG --variable=prefix "hdfeos" 2>/dev/null`
+        # The first module's prefix (hdfeos can list several modules).
+        HDFEOS_PREFIX=`$PKG_CONFIG --variable=prefix "hdfeos" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -38246,7 +38255,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$HDFEOS_PREFIX"; then
-        HDFEOS_PREFIX=`$PKG_CONFIG --variable=prefix "hdfeos" 2>/dev/null`
+        # The first module's prefix (hdfeos can list several modules).
+        HDFEOS_PREFIX=`$PKG_CONFIG --variable=prefix "hdfeos" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -38816,7 +38826,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$FFTW_PREFIX"; then
-        FFTW_PREFIX=`$PKG_CONFIG --variable=prefix "fftw3" 2>/dev/null`
+        # The first module's prefix (fftw3 can list several modules).
+        FFTW_PREFIX=`$PKG_CONFIG --variable=prefix "fftw3" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -39072,7 +39083,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$TIFF_PREFIX"; then
-        TIFF_PREFIX=`$PKG_CONFIG --variable=prefix "libtiff" 2>/dev/null`
+        # The first module's prefix (libtiff can list several modules).
+        TIFF_PREFIX=`$PKG_CONFIG --variable=prefix "libtiff" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -39329,7 +39341,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$GEOTIFF_PREFIX"; then
-        GEOTIFF_PREFIX=`$PKG_CONFIG --variable=prefix "libgeotiff" 2>/dev/null`
+        # The first module's prefix (libgeotiff can list several modules).
+        GEOTIFF_PREFIX=`$PKG_CONFIG --variable=prefix "libgeotiff" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -39586,7 +39599,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$OPENSSL_PREFIX"; then
-        OPENSSL_PREFIX=`$PKG_CONFIG --variable=prefix "openssl" 2>/dev/null`
+        # The first module's prefix (openssl can list several modules).
+        OPENSSL_PREFIX=`$PKG_CONFIG --variable=prefix "openssl" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -40144,7 +40158,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$GDAL_PREFIX"; then
-        GDAL_PREFIX=`$PKG_CONFIG --variable=prefix "gdal" 2>/dev/null`
+        # The first module's prefix (gdal can list several modules).
+        GDAL_PREFIX=`$PKG_CONFIG --variable=prefix "gdal" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -40487,7 +40502,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$GEOS_PREFIX"; then
-        GEOS_PREFIX=`$PKG_CONFIG --variable=prefix "geos" 2>/dev/null`
+        # The first module's prefix (geos can list several modules).
+        GEOS_PREFIX=`$PKG_CONFIG --variable=prefix "geos" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -40742,7 +40758,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$OGDI_PREFIX"; then
-        OGDI_PREFIX=`$PKG_CONFIG --variable=prefix "ogdi" 2>/dev/null`
+        # The first module's prefix (ogdi can list several modules).
+        OGDI_PREFIX=`$PKG_CONFIG --variable=prefix "ogdi" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -40999,7 +41016,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$PROJ_PREFIX"; then
-        PROJ_PREFIX=`$PKG_CONFIG --variable=prefix "proj" 2>/dev/null`
+        # The first module's prefix (proj can list several modules).
+        PROJ_PREFIX=`$PKG_CONFIG --variable=prefix "proj" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -41256,7 +41274,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$EXPAT_PREFIX"; then
-        EXPAT_PREFIX=`$PKG_CONFIG --variable=prefix "expat" 2>/dev/null`
+        # The first module's prefix (expat can list several modules).
+        EXPAT_PREFIX=`$PKG_CONFIG --variable=prefix "expat" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
@@ -41513,7 +41532,8 @@ printf "%s\n" "yes" >&6; }
 fi
   if test "$succeeded" = "yes"; then
      if test -z "$OPENJPEG_PREFIX"; then
-        OPENJPEG_PREFIX=`$PKG_CONFIG --variable=prefix "libopenjp2" 2>/dev/null`
+        # The first module's prefix (libopenjp2 can list several modules).
+        OPENJPEG_PREFIX=`$PKG_CONFIG --variable=prefix "libopenjp2" 2>/dev/null | cut -d' ' -f1`
      fi
      # pkg-config files shouldn't have an rpath (it would be copied into
      # everything linked downstream), so add one ourselves for each -L
