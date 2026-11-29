@@ -20702,6 +20702,12 @@ dist-hook: $(DIST_HOOK)
 @BUILD_AFIDS_TRUE@clean_afids_makefile:
 @BUILD_AFIDS_TRUE@	-rm @srcafids@/AfidsMakefile.in
 
+# config.status makes this (AC_CONFIG_FILES), but automake doesn't write
+# the rule to remake it as it does for the other files there (perhaps
+# because of the .in ending), so it wasn't recreated after "make clean".
+@BUILD_AFIDS_TRUE@@srcafids@/AfidsMakefile.in: $(top_builddir)/config.status $(top_srcdir)/@srcafids@/AfidsMakefile.in.in
+@BUILD_AFIDS_TRUE@	cd $(top_builddir) && $(SHELL) ./config.status $@
+
 #=============================================
 # To make debugging easier, we link in the PDF file for each
 # of the executable in the directory we build in. This isn't
