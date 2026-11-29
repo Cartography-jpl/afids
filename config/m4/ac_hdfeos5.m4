@@ -40,7 +40,7 @@ if test "x$want_hdfeos5" = "xyes"; then
             HDFEOS5_CFLAGS="-I$srcdir/hdfeos/external/HDF-EOS/v5.1.16/include"
             succeeded=yes
         elif test "$ac_hdfeos5_path" != ""; then
-            HDFEOS5_LIBS="-R$ac_hdfeos5_path/lib -L$ac_hdfeos5_path/lib -lhe5_hdfeos -lGctp"
+            HDFEOS5_LIBS="-Wl,-rpath,$ac_hdfeos5_path/lib -L$ac_hdfeos5_path/lib -lhe5_hdfeos -lGctp"
             HDFEOS5_CFLAGS="-I$ac_hdfeos5_path/include/hdfeos5"
             succeeded=yes
         else
@@ -52,7 +52,7 @@ if test "x$want_hdfeos5" = "xyes"; then
 	       if test -e "$afids_conda_prefix/include/HE5_HdfEosDef.h"; then
 	           HDFEOS5_PREFIX="$afids_conda_prefix"
 		   HDFEOS5_CFLAGS="-I$afids_conda_prefix/include"
-		   HDFEOS5_LIBS="-R$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhe5_hdfeos -lGctp"
+		   HDFEOS5_LIBS="-Wl,-rpath,$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhe5_hdfeos -lGctp"
 		   succeeded=yes
 	       fi
 	    fi

@@ -20,7 +20,7 @@ if test "x$want_geos" = "xyes"; then
         succeeded=no
         if test "$ac_geos_path" != ""; then
             GEOS_CFLAGS="-I$ac_geos_path/include"
-            GEOS_LIBS="-R$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
+            GEOS_LIBS="-Wl,-rpath,$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
             succeeded=yes
         else
 	    AC_SEARCH_LIB([GEOS], [geos], , [geos.h], ,
@@ -30,7 +30,7 @@ if test "x$want_geos" = "xyes"; then
             build_geos="yes"
             ac_geos_path="\${prefix}"
             GEOS_CFLAGS="-I$ac_geos_path/include"
-            GEOS_LIBS="-R$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
+            GEOS_LIBS="-Wl,-rpath,$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
             succeeded=yes
         fi
 

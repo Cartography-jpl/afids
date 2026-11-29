@@ -40,14 +40,14 @@ if test "x$want_hdfeos" = "xyes"; then
             HDFEOS_CFLAGS="-I$srcdir/hdfeos/external/HDF-EOS/v2.19/include"
             succeeded=yes
         elif test "$ac_hdfeos_path" != ""; then
-            HDFEOS_LIBS="-R$ac_hdfeos_path/lib -L$ac_hdfeos_path/lib -lhdfeos -lGctp"
+            HDFEOS_LIBS="-Wl,-rpath,$ac_hdfeos_path/lib -L$ac_hdfeos_path/lib -lhdfeos -lGctp"
             HDFEOS_CFLAGS="-I$ac_hdfeos_path/include/hdfeos"
             succeeded=yes
         else
   	    AFIDS_SEARCH_DIRS
             if test "x$afids_conda_prefix" != x; then
 	       if test -e "$afids_conda_prefix/include/HdfEosDef.h"; then
-                  HDFEOS_LIBS="-R$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhdfeos -lGctp"
+                  HDFEOS_LIBS="-Wl,-rpath,$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhdfeos -lGctp"
                   HDFEOS_CFLAGS="-I$afids_conda_prefix/include"
                   succeeded=yes
 	       fi

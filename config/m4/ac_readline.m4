@@ -20,7 +20,7 @@ if test "x$want_readline" = "xyes"; then
         succeeded=no
         if test "$ac_readline_path" != ""; then
             READLINE_CFLAGS="-I$ac_readline_path/include"
-            READLINE_LIBS="-R$ac_readline_path/lib -L$ac_readline_path/lib -lreadline"
+            READLINE_LIBS="-Wl,-rpath,$ac_readline_path/lib -L$ac_readline_path/lib -lreadline"
 	    READLINE_PREFIX="$ac_readline_path"
             succeeded=yes
         else
@@ -31,7 +31,7 @@ if test "x$want_readline" = "xyes"; then
             build_readline="yes"
             ac_readline_path="\${prefix}"
             READLINE_CFLAGS="-I$ac_readline_path/include"
-            READLINE_LIBS="-R$ac_readline_path/lib -L$ac_readline_path/lib -lreadline"
+            READLINE_LIBS="-Wl,-rpath,$ac_readline_path/lib -L$ac_readline_path/lib -lreadline"
 	    READLINE_PREFIX="$ac_readline_path"
             succeeded=yes
         fi

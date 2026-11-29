@@ -20,7 +20,7 @@ if test "x$want_sqlite3" = "xyes"; then
         succeeded=no
         if test "$ac_sqlite3_path" != ""; then
             SQLITE3_CFLAGS="-I$ac_sqlite3_path/include"
-            SQLITE3_LIBS="-R$ac_sqlite3_path/lib -L$ac_sqlite3_path/lib -lsqlite3"
+            SQLITE3_LIBS="-Wl,-rpath,$ac_sqlite3_path/lib -L$ac_sqlite3_path/lib -lsqlite3"
             succeeded=yes
         else
 	    AC_SEARCH_LIB([SQLITE3], [sqlite3], , [sqlite3.h], ,
@@ -30,7 +30,7 @@ if test "x$want_sqlite3" = "xyes"; then
             build_sqlite3="yes"
             ac_splite3_path="\${prefix}"
             SQLITE3_CFLAGS="-I$ac_sqlite3_path/include"
-            SQLITE3_LIBS="-R$ac_sqlite3_path/lib -L$ac_sqlite3_path/lib -lsqlite3"
+            SQLITE3_LIBS="-Wl,-rpath,$ac_sqlite3_path/lib -L$ac_sqlite3_path/lib -lsqlite3"
             succeeded=yes
         fi
 

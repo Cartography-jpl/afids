@@ -51,13 +51,13 @@ if test "x$want_vicar_rtl" = "xyes"; then
 	    VICMAIN_FOR_LOCATION="$srcdir/vicar_rtl/rtl/inc/VICMAIN_FOR"
             succeeded=yes
         elif test "$ac_vicar_rtl_path" != ""; then
-            VICAR_RTL_LIBS="-R$ac_vicar_rtl_path/lib -L$ac_vicar_rtl_path/lib -lvicar_rtl \$(CURSES_LIB) \$(FLIBS)"
+            VICAR_RTL_LIBS="-Wl,-rpath,$ac_vicar_rtl_path/lib -L$ac_vicar_rtl_path/lib -lvicar_rtl \$(CURSES_LIB) \$(FLIBS)"
             VICAR_RTL_CFLAGS="-I$ac_vicar_rtl_path/include/vicar_rtl"
 	    VICMAIN_FOR_LOCATION="$ac_vicar_rtl_path/include/vicar_rtl/VICMAIN_FOR"
             succeeded=yes
         else
 	    if test "$V2OLB" != ""; then
-	      VICAR_RTL_LIBS="-R$V2OLB -L$V2OLB -lrtl"
+	      VICAR_RTL_LIBS="-Wl,-rpath,$V2OLB -L$V2OLB -lrtl"
 	      VICAR_RTL_CFLAGS="-I$V2INC"
 	      VICAR_RTL_PREFIX="$V2TOP"
 	      VICMAIN_FOR_LOCATION="$V2INC/vicmain_for.fin"

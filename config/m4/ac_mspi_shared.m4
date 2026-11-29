@@ -24,13 +24,13 @@ if test "x$want_mspi_shared" = "xyes"; then
         AC_MSG_CHECKING([for MSPI-Shared library])
         succeeded=no
         if test "$ac_mspi_shared_path" != ""; then
-            MSPI_SHARED_LIBS="-R$ac_mspi_shared_path/lib -L$ac_mspi_shared_path/lib -lMSPI-Shared"
+            MSPI_SHARED_LIBS="-Wl,-rpath,$ac_mspi_shared_path/lib -L$ac_mspi_shared_path/lib -lMSPI-Shared"
             MSPI_SHARED_CFLAGS="-I$ac_mspi_shared_path/include"
             succeeded=yes
         else
           for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /data/smyth/MSPI-Shared/install ; do
              if test -e "$ac_path_tmp/lib/libMSPI-Shared.la" && test -r "$ac_path_tmp/lib/libMSPI-Shared.la"; then
-                MSPI_SHARED_LIBS="-R$ac_path_tmp/lib -L$ac_path_tmp/lib -lMSPI-Shared"
+                MSPI_SHARED_LIBS="-Wl,-rpath,$ac_path_tmp/lib -L$ac_path_tmp/lib -lMSPI-Shared"
                 MSPI_SHARED_CFLAGS="-I$ac_path_tmp/include"
                 succeeded=yes
                 break

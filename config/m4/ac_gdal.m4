@@ -49,13 +49,13 @@ if test "x$want_gdal" = "xyes"; then
         succeeded=no
         if test "$ac_gdal_path" != ""; then
             GDAL_PREFIX="$ac_gdal_path"
-            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -R$ac_gdal_path/lib64 -lgdal"
+            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -Wl,-rpath,$ac_gdal_path/lib64 -lgdal"
             GDAL_CFLAGS="-I$ac_gdal_path/include"
             succeeded=yes
         else
 	    if test "$V2OLB" != "" && test "$GDALLIB" != ""; then
 		GDAL_PREFIX="$GDALLIB"
-		GDAL_LIBS="-L$GDAL_PREFIX/lib -L$ac_gdal_path/lib64 -R$ac_gdal_path/lib64 -lgdal"
+		GDAL_LIBS="-L$GDAL_PREFIX/lib -L$ac_gdal_path/lib64 -Wl,-rpath,$ac_gdal_path/lib64 -lgdal"
 		GDAL_CFLAGS="-I$GDAL_PREFIX/include"
 		succeeded=yes
 	    else
@@ -66,7 +66,7 @@ if test "x$want_gdal" = "xyes"; then
             build_gdal="yes"
             ac_gdal_path="\${prefix}"
             GDAL_PREFIX="$ac_gdal_path"
-            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -R$ac_gdal_path/lib64 -lgdal"
+            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -Wl,-rpath,$ac_gdal_path/lib64 -lgdal"
             GDAL_CFLAGS="-I$ac_gdal_path/include"
             succeeded=yes
         fi
@@ -143,7 +143,7 @@ AC_CHECK_FOUND([gdal], [gdal],[Gdal],$1,$2)
 
 if test "$build_ecw_plugin" = "yes"; then
     ECW_CFLAGS="-I$ecw_dir/include"
-    ECW_LIBS="-R$ecw_dir/lib/x64/release -L$ecw_dir/lib/x64/release -lNCSEcw"
+    ECW_LIBS="-Wl,-rpath,$ecw_dir/lib/x64/release -L$ecw_dir/lib/x64/release -lNCSEcw"
     AC_SUBST(ECW_CFLAGS)
     AC_SUBST(ECW_LIBS)
 fi

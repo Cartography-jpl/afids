@@ -35531,13 +35531,13 @@ printf %s "checking for VICAR RTL library... " >&6; }
 	    VICMAIN_FOR_LOCATION="$srcdir/vicar_rtl/rtl/inc/VICMAIN_FOR"
             succeeded=yes
         elif test "$ac_vicar_rtl_path" != ""; then
-            VICAR_RTL_LIBS="-R$ac_vicar_rtl_path/lib -L$ac_vicar_rtl_path/lib -lvicar_rtl \$(CURSES_LIB) \$(FLIBS)"
+            VICAR_RTL_LIBS="-Wl,-rpath,$ac_vicar_rtl_path/lib -L$ac_vicar_rtl_path/lib -lvicar_rtl \$(CURSES_LIB) \$(FLIBS)"
             VICAR_RTL_CFLAGS="-I$ac_vicar_rtl_path/include/vicar_rtl"
 	    VICMAIN_FOR_LOCATION="$ac_vicar_rtl_path/include/vicar_rtl/VICMAIN_FOR"
             succeeded=yes
         else
 	    if test "$V2OLB" != ""; then
-	      VICAR_RTL_LIBS="-R$V2OLB -L$V2OLB -lrtl"
+	      VICAR_RTL_LIBS="-Wl,-rpath,$V2OLB -L$V2OLB -lrtl"
 	      VICAR_RTL_CFLAGS="-I$V2INC"
 	      VICAR_RTL_PREFIX="$V2TOP"
 	      VICMAIN_FOR_LOCATION="$V2INC/vicmain_for.fin"
@@ -35635,11 +35635,11 @@ fi
           VICAR_RTL_PREFIX=$ac_path_tmp
           VICAR_RTL_CFLAGS="-I$ac_path_tmp/include/vicar_rtl/"
           if test -e "$ac_path_tmp/lib/libvicar_rtl.so"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libvicar_rtl.dylib"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libvicar_rtl.a"; then
@@ -35647,11 +35647,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.so"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.dylib"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.a"; then
@@ -36234,11 +36234,11 @@ fi
           GSL_PREFIX=$ac_path_tmp
           GSL_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libgsl.so"; then
-             GSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgsl.dylib"; then
-             GSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgsl.a"; then
@@ -36246,11 +36246,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.so"; then
-             GSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.dylib"; then
-             GSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.a"; then
@@ -36382,7 +36382,7 @@ printf %s "checking for Carto library... " >&6; }
             CARTO_CFLAGS="-I$srcdir/carto/inc \$(VICAR_RTL_CFLAGS) \$(GSL_CFLAGS)"
             succeeded=yes
         elif test "$ac_carto_path" != ""; then
-            CARTO_LIBS="-R$ac_carto_path/lib -L$ac_carto_path/lib -lcarto \$(VICAR_RTL_LIBS) \$(GSL_LIBS)"
+            CARTO_LIBS="-Wl,-rpath,$ac_carto_path/lib -L$ac_carto_path/lib -lcarto \$(VICAR_RTL_LIBS) \$(GSL_LIBS)"
             CARTO_CFLAGS="-I$ac_carto_path/include/carto -I$ac_carto_path/include \$(VICAR_RTL_CFLAGS) \$(GSL_CFLAGS)"
             succeeded=yes
         else
@@ -36478,11 +36478,11 @@ fi
           CARTO_PREFIX=$ac_path_tmp
           CARTO_CFLAGS="-I$ac_path_tmp/include/carto/"
           if test -e "$ac_path_tmp/lib/libcarto.so"; then
-             CARTO_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcarto"
+             CARTO_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcarto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libcarto.dylib"; then
-             CARTO_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcarto"
+             CARTO_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcarto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libcarto.a"; then
@@ -36490,11 +36490,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcarto.so"; then
-             CARTO_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcarto"
+             CARTO_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcarto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcarto.dylib"; then
-             CARTO_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcarto"
+             CARTO_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcarto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcarto.a"; then
@@ -36965,7 +36965,7 @@ if test "x$want_spice" = "xyes"; then
 printf %s "checking for SPICE library... " >&6; }
         succeeded=no
         if test "$build_spice" == "yes"; then
-            SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
+            SPICE_LIBS="-Wl,-rpath,$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             SPICE_CFLAGS="-I$srcdir/spice/cspice/incude"
             succeeded=yes
         # The conda-forge cspice package has its headers in include/cspice,
@@ -36973,7 +36973,7 @@ printf %s "checking for SPICE library... " >&6; }
         # has them in include. -isystem: CSPICE's headers have old-style
         # casts, which our warning flags would otherwise report.
         elif test "$ac_spice_path" != ""; then
-            SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
+            SPICE_LIBS="-Wl,-rpath,$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             if test -e "$ac_spice_path/include/cspice/SpiceCK.h"; then
                 SPICE_CFLAGS="-isystem $ac_spice_path/include/cspice"
             else
@@ -36995,11 +36995,11 @@ printf %s "checking for SPICE library... " >&6; }
             for ac_spice_dir in "$afids_conda_prefix" "$prefix"; do
                 if test "x$ac_spice_dir" != x && test "$succeeded" != "yes"; then
                     if test -e "$ac_spice_dir/include/SpiceCK.h"; then
-                        SPICE_LIBS="-R$ac_spice_dir/lib -L$ac_spice_dir/lib -lcspice"
+                        SPICE_LIBS="-Wl,-rpath,$ac_spice_dir/lib -L$ac_spice_dir/lib -lcspice"
                         SPICE_CFLAGS="-isystem $ac_spice_dir/include"
                         succeeded=yes
                     elif test -e "$ac_spice_dir/include/cspice/SpiceCK.h"; then
-                        SPICE_LIBS="-R$ac_spice_dir/lib -L$ac_spice_dir/lib -lcspice"
+                        SPICE_LIBS="-Wl,-rpath,$ac_spice_dir/lib -L$ac_spice_dir/lib -lcspice"
                         SPICE_CFLAGS="-isystem $ac_spice_dir/include/cspice"
                         succeeded=yes
                     fi
@@ -37098,11 +37098,11 @@ fi
           SPICE_PREFIX=$ac_path_tmp
           SPICE_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libcspice.so"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libcspice.dylib"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libcspice.a"; then
@@ -37110,11 +37110,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.so"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.dylib"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.a"; then
@@ -37127,6 +37127,8 @@ fi
   fi
 
             fi
+            # The conda-forge layout (include/cspice) anywhere in the
+            # AFIDS_SEARCH_DIRS directories.
             if test "$succeeded" != "yes" ; then
 
 
@@ -37220,11 +37222,11 @@ fi
           SPICE_PREFIX=$ac_path_tmp
           SPICE_CFLAGS="-I$ac_path_tmp/include/cspice/"
           if test -e "$ac_path_tmp/lib/libcspice.so"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libcspice.dylib"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libcspice.a"; then
@@ -37232,11 +37234,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.so"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.dylib"; then
-             SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             SPICE_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.a"; then
@@ -37249,11 +37251,16 @@ fi
   fi
 
             fi
+            # AC_SEARCH_LIB gives -I; we want -isystem (see above). But not
+            # for /usr/include or /usr/local/include, which the compiler
+            # searches anyway: -isystem there reorders the system include
+            # directories, which breaks libstdc++'s #include_next.
+            SPICE_CFLAGS=`echo " $SPICE_CFLAGS " | sed 's| -I/usr/include/* | |g; s| -I/usr/local/include/* | |g; s| -I| -isystem |g; s|^ *||; s| *$||'`
         fi
 	if test "$succeeded" != "yes" -a "x$build_needed_spice" == "xyes" ; then
             build_spice="yes"
             ac_spice_path="\${prefix}"
-            SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
+            SPICE_LIBS="-Wl,-rpath,$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             SPICE_CFLAGS="-I$srcdir/spice/cspice/incude"
             succeeded=yes
         fi
@@ -37516,11 +37523,11 @@ fi
           HDF4_PREFIX=$ac_path_tmp
           HDF4_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libmfhdf.so"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libmfhdf.dylib"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libmfhdf.a"; then
@@ -37528,11 +37535,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libmfhdf.so"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libmfhdf.dylib"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libmfhdf.a"; then
@@ -37637,11 +37644,11 @@ fi
           HDF4_PREFIX=$ac_path_tmp
           HDF4_CFLAGS="-I$ac_path_tmp/include/hdf/"
           if test -e "$ac_path_tmp/lib/hdf/libmfhdf.so"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib/hdf/ -L$ac_path_tmp/lib/hdf/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib/hdf/ -L$ac_path_tmp/lib/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/hdf/libmfhdf.dylib"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib/hdf/ -L$ac_path_tmp/lib/hdf/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib/hdf/ -L$ac_path_tmp/lib/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/hdf/libmfhdf.a"; then
@@ -37649,11 +37656,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/hdf/libmfhdf.so"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib64/hdf/ -L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/hdf/ -L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/hdf/libmfhdf.dylib"; then
-             HDF4_LIBS="-R$ac_path_tmp/lib64/hdf/ -L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
+             HDF4_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/hdf/ -L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/hdf/libmfhdf.a"; then
@@ -37772,11 +37779,11 @@ fi
           SZLIB_PREFIX=$ac_path_tmp
           SZLIB_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libsz.so"; then
-             SZLIB_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lsz"
+             SZLIB_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lsz"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libsz.dylib"; then
-             SZLIB_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lsz"
+             SZLIB_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lsz"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libsz.a"; then
@@ -37784,11 +37791,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libsz.so"; then
-             SZLIB_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lsz"
+             SZLIB_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lsz"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libsz.dylib"; then
-             SZLIB_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lsz"
+             SZLIB_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lsz"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libsz.a"; then
@@ -37860,7 +37867,7 @@ printf %s "checking for Hdfeos library... " >&6; }
             HDFEOS_CFLAGS="-I$srcdir/hdfeos/external/HDF-EOS/v2.19/include"
             succeeded=yes
         elif test "$ac_hdfeos_path" != ""; then
-            HDFEOS_LIBS="-R$ac_hdfeos_path/lib -L$ac_hdfeos_path/lib -lhdfeos -lGctp"
+            HDFEOS_LIBS="-Wl,-rpath,$ac_hdfeos_path/lib -L$ac_hdfeos_path/lib -lhdfeos -lGctp"
             HDFEOS_CFLAGS="-I$ac_hdfeos_path/include/hdfeos"
             succeeded=yes
         else
@@ -37875,7 +37882,7 @@ printf %s "checking for Hdfeos library... " >&6; }
 
             if test "x$afids_conda_prefix" != x; then
 	       if test -e "$afids_conda_prefix/include/HdfEosDef.h"; then
-                  HDFEOS_LIBS="-R$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhdfeos -lGctp"
+                  HDFEOS_LIBS="-Wl,-rpath,$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhdfeos -lGctp"
                   HDFEOS_CFLAGS="-I$afids_conda_prefix/include"
                   succeeded=yes
 	       fi
@@ -37973,11 +37980,11 @@ fi
           HDFEOS_PREFIX=$ac_path_tmp
           HDFEOS_CFLAGS="-I$ac_path_tmp/include/hdfeos/"
           if test -e "$ac_path_tmp/lib/libhdfeos.so"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libhdfeos.dylib"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libhdfeos.a"; then
@@ -37985,11 +37992,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.so"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.dylib"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.a"; then
@@ -38095,11 +38102,11 @@ fi
           HDFEOS_PREFIX=$ac_path_tmp
           HDFEOS_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libhdfeos.so"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libhdfeos.dylib"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libhdfeos.a"; then
@@ -38107,11 +38114,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.so"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.dylib"; then
-             HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
+             HDFEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.a"; then
@@ -38647,11 +38654,11 @@ fi
           FFTW_PREFIX=$ac_path_tmp
           FFTW_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libfftw3.so"; then
-             FFTW_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfftw3"
+             FFTW_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfftw3"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libfftw3.dylib"; then
-             FFTW_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfftw3"
+             FFTW_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfftw3"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libfftw3.a"; then
@@ -38659,11 +38666,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libfftw3.so"; then
-             FFTW_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfftw3"
+             FFTW_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfftw3"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libfftw3.dylib"; then
-             FFTW_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfftw3"
+             FFTW_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfftw3"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libfftw3.a"; then
@@ -38885,11 +38892,11 @@ fi
           TIFF_PREFIX=$ac_path_tmp
           TIFF_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libtiff.so"; then
-             TIFF_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -ltiff"
+             TIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -ltiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libtiff.dylib"; then
-             TIFF_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -ltiff"
+             TIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -ltiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libtiff.a"; then
@@ -38897,11 +38904,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libtiff.so"; then
-             TIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -ltiff"
+             TIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -ltiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libtiff.dylib"; then
-             TIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -ltiff"
+             TIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -ltiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libtiff.a"; then
@@ -39124,11 +39131,11 @@ fi
           GEOTIFF_PREFIX=$ac_path_tmp
           GEOTIFF_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libgeotiff.so"; then
-             GEOTIFF_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeotiff"
+             GEOTIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeotiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgeotiff.dylib"; then
-             GEOTIFF_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeotiff"
+             GEOTIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeotiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgeotiff.a"; then
@@ -39136,11 +39143,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeotiff.so"; then
-             GEOTIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeotiff"
+             GEOTIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeotiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeotiff.dylib"; then
-             GEOTIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeotiff"
+             GEOTIFF_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeotiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeotiff.a"; then
@@ -39363,11 +39370,11 @@ fi
           OPENSSL_PREFIX=$ac_path_tmp
           OPENSSL_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libssl.so"; then
-             OPENSSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lssl -lcrypto"
+             OPENSSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lssl -lcrypto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libssl.dylib"; then
-             OPENSSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lssl -lcrypto"
+             OPENSSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lssl -lcrypto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libssl.a"; then
@@ -39375,11 +39382,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libssl.so"; then
-             OPENSSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lssl -lcrypto"
+             OPENSSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lssl -lcrypto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libssl.dylib"; then
-             OPENSSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lssl -lcrypto"
+             OPENSSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lssl -lcrypto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libssl.a"; then
@@ -39801,13 +39808,13 @@ printf %s "checking for GDAL library... " >&6; }
         succeeded=no
         if test "$ac_gdal_path" != ""; then
             GDAL_PREFIX="$ac_gdal_path"
-            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -R$ac_gdal_path/lib64 -lgdal"
+            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -Wl,-rpath,$ac_gdal_path/lib64 -lgdal"
             GDAL_CFLAGS="-I$ac_gdal_path/include"
             succeeded=yes
         else
 	    if test "$V2OLB" != "" && test "$GDALLIB" != ""; then
 		GDAL_PREFIX="$GDALLIB"
-		GDAL_LIBS="-L$GDAL_PREFIX/lib -L$ac_gdal_path/lib64 -R$ac_gdal_path/lib64 -lgdal"
+		GDAL_LIBS="-L$GDAL_PREFIX/lib -L$ac_gdal_path/lib64 -Wl,-rpath,$ac_gdal_path/lib64 -lgdal"
 		GDAL_CFLAGS="-I$GDAL_PREFIX/include"
 		succeeded=yes
 	    else
@@ -39903,11 +39910,11 @@ fi
           GDAL_PREFIX=$ac_path_tmp
           GDAL_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libgdal.so"; then
-             GDAL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgdal"
+             GDAL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgdal"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgdal.dylib"; then
-             GDAL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgdal"
+             GDAL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgdal"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgdal.a"; then
@@ -39915,11 +39922,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgdal.so"; then
-             GDAL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgdal"
+             GDAL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgdal"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgdal.dylib"; then
-             GDAL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgdal"
+             GDAL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgdal"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgdal.a"; then
@@ -39937,7 +39944,7 @@ fi
             build_gdal="yes"
             ac_gdal_path="\${prefix}"
             GDAL_PREFIX="$ac_gdal_path"
-            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -R$ac_gdal_path/lib64 -lgdal"
+            GDAL_LIBS="-L$ac_gdal_path/lib -L$ac_gdal_path/lib64 -Wl,-rpath,$ac_gdal_path/lib64 -lgdal"
             GDAL_CFLAGS="-I$ac_gdal_path/include"
             succeeded=yes
         fi
@@ -40133,7 +40140,7 @@ printf %s "checking for GEOS library... " >&6; }
         succeeded=no
         if test "$ac_geos_path" != ""; then
             GEOS_CFLAGS="-I$ac_geos_path/include"
-            GEOS_LIBS="-R$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
+            GEOS_LIBS="-Wl,-rpath,$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
             succeeded=yes
         else
 
@@ -40228,11 +40235,11 @@ fi
           GEOS_PREFIX=$ac_path_tmp
           GEOS_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libgeos.so"; then
-             GEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeos"
+             GEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeos"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgeos.dylib"; then
-             GEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeos"
+             GEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeos"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgeos.a"; then
@@ -40240,11 +40247,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeos.so"; then
-             GEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeos"
+             GEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeos"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeos.dylib"; then
-             GEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeos"
+             GEOS_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeos"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeos.a"; then
@@ -40261,7 +40268,7 @@ fi
             build_geos="yes"
             ac_geos_path="\${prefix}"
             GEOS_CFLAGS="-I$ac_geos_path/include"
-            GEOS_LIBS="-R$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
+            GEOS_LIBS="-Wl,-rpath,$ac_geos_path/lib -L$ac_geos_path/lib -lgeos"
             succeeded=yes
         fi
 
@@ -40465,11 +40472,11 @@ fi
           OGDI_PREFIX=$ac_path_tmp
           OGDI_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libogdi.so"; then
-             OGDI_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -logdi"
+             OGDI_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -logdi"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libogdi.dylib"; then
-             OGDI_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -logdi"
+             OGDI_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -logdi"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libogdi.a"; then
@@ -40477,11 +40484,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libogdi.so"; then
-             OGDI_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -logdi"
+             OGDI_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -logdi"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libogdi.dylib"; then
-             OGDI_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -logdi"
+             OGDI_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -logdi"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libogdi.a"; then
@@ -40704,11 +40711,11 @@ fi
           PROJ_PREFIX=$ac_path_tmp
           PROJ_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libproj.so"; then
-             PROJ_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lproj"
+             PROJ_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lproj"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libproj.dylib"; then
-             PROJ_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lproj"
+             PROJ_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lproj"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libproj.a"; then
@@ -40716,11 +40723,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libproj.so"; then
-             PROJ_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lproj"
+             PROJ_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lproj"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libproj.dylib"; then
-             PROJ_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lproj"
+             PROJ_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lproj"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libproj.a"; then
@@ -40943,11 +40950,11 @@ fi
           EXPAT_PREFIX=$ac_path_tmp
           EXPAT_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libexpat.so"; then
-             EXPAT_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lexpat"
+             EXPAT_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lexpat"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libexpat.dylib"; then
-             EXPAT_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lexpat"
+             EXPAT_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lexpat"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libexpat.a"; then
@@ -40955,11 +40962,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libexpat.so"; then
-             EXPAT_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lexpat"
+             EXPAT_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lexpat"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libexpat.dylib"; then
-             EXPAT_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lexpat"
+             EXPAT_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lexpat"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libexpat.a"; then
@@ -41182,11 +41189,11 @@ fi
           OPENJPEG_PREFIX=$ac_path_tmp
           OPENJPEG_CFLAGS="-I$ac_path_tmp/include/openjpeg-2.3/"
           if test -e "$ac_path_tmp/lib/libopenjp2.so"; then
-             OPENJPEG_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -openjp2"
+             OPENJPEG_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -openjp2"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libopenjp2.dylib"; then
-             OPENJPEG_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -openjp2"
+             OPENJPEG_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -openjp2"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libopenjp2.a"; then
@@ -41194,11 +41201,11 @@ fi
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libopenjp2.so"; then
-             OPENJPEG_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -openjp2"
+             OPENJPEG_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -openjp2"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libopenjp2.dylib"; then
-             OPENJPEG_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -openjp2"
+             OPENJPEG_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -openjp2"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libopenjp2.a"; then
@@ -41382,7 +41389,7 @@ fi
 
 if test "$build_ecw_plugin" = "yes"; then
     ECW_CFLAGS="-I$ecw_dir/include"
-    ECW_LIBS="-R$ecw_dir/lib/x64/release -L$ecw_dir/lib/x64/release -lNCSEcw"
+    ECW_LIBS="-Wl,-rpath,$ecw_dir/lib/x64/release -L$ecw_dir/lib/x64/release -lNCSEcw"
 
 
 fi

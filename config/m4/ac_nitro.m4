@@ -35,7 +35,7 @@ if test "x$want_nitro" = "xyes"; then
         AC_MSG_CHECKING([for Nitro library])
         succeeded=no
         if test "$ac_nitro_path" != ""; then
-            NITRO_LIBS="-R$ac_nitro_path/lib -L$ac_nitro_path/lib -lnitf-cpp -lnitf-c"
+            NITRO_LIBS="-Wl,-rpath,$ac_nitro_path/lib -L$ac_nitro_path/lib -lnitf-cpp -lnitf-c"
             NITRO_CFLAGS="-I$ac_nitro_path/include/nitro"
             succeeded=yes
         else
@@ -46,7 +46,7 @@ if test "x$want_nitro" = "xyes"; then
 	if test "$succeeded" != "yes" -a "x$build_needed_nitro" == "xyes" ; then
             build_nitro="yes"
             ac_nitro_path="\${prefix}"
-            NITRO_LIBS="-R$ac_nitro_path/lib -L$ac_nitro_path/lib -lnitf-cpp -lnitf-c"
+            NITRO_LIBS="-Wl,-rpath,$ac_nitro_path/lib -L$ac_nitro_path/lib -lnitf-cpp -lnitf-c"
             NITRO_CFLAGS="-I$ac_nitro_path/include/nitro"
             succeeded=yes
         fi
