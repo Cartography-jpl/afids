@@ -44,3 +44,10 @@ vicar-gdalplugin` (in the environment) and `make update-lock` drop it. `spice` w
 (the osx one already had it), and the configure task passes `--with-spice=$CONDA_PREFIX`: before this the linux
 build silently used the system cspice in /opt/afids_support. afids-xvd isn't in the environment, so configure
 still finds the system one in /opt/afids if it is there (it is optional, only used in setup_afids_env).
+
+**cspice (2026-11-28).** The afids channel's `spice` package was replaced by conda-forge's `cspice` (the same
+N67 toolkit, as the afids conda recipe already uses), in both manifests and locks; nothing else moved in either
+lock. The osx lock was solved on linux (`pixi lock`), not checked on a Mac. cspice is a shared library
+(`libcspice.so.67`) with its headers in `include/cspice`; `config/m4/ac_spice.m4` looks there as well as in
+`include`, so `--with-spice` isn't needed anymore (the configure task still passes it). SPICE is only used by
+the `newimd` program.

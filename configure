@@ -36968,11 +36968,44 @@ printf %s "checking for SPICE library... " >&6; }
             SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             SPICE_CFLAGS="-I$srcdir/spice/cspice/incude"
             succeeded=yes
+        # The conda-forge cspice package has its headers in include/cspice,
+        # a SPICE toolkit installed by hand (or the old afids spice package)
+        # has them in include. -isystem: CSPICE's headers have old-style
+        # casts, which our warning flags would otherwise report.
         elif test "$ac_spice_path" != ""; then
             SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
-            SPICE_CFLAGS="-I$ac_spice_path/include"
+            if test -e "$ac_spice_path/include/cspice/SpiceCK.h"; then
+                SPICE_CFLAGS="-isystem $ac_spice_path/include/cspice"
+            else
+                SPICE_CFLAGS="-isystem $ac_spice_path/include"
+            fi
             succeeded=yes
         else
+            # The conda environment we build against (AFIDS_SEARCH_DIRS:
+            # $PREFIX in a conda package build), then $prefix.
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY "
+  fi
+
+            for ac_spice_dir in "$afids_conda_prefix" "$prefix"; do
+                if test "x$ac_spice_dir" != x && test "$succeeded" != "yes"; then
+                    if test -e "$ac_spice_dir/include/SpiceCK.h"; then
+                        SPICE_LIBS="-R$ac_spice_dir/lib -L$ac_spice_dir/lib -lcspice"
+                        SPICE_CFLAGS="-isystem $ac_spice_dir/include"
+                        succeeded=yes
+                    elif test -e "$ac_spice_dir/include/cspice/SpiceCK.h"; then
+                        SPICE_LIBS="-R$ac_spice_dir/lib -L$ac_spice_dir/lib -lcspice"
+                        SPICE_CFLAGS="-isystem $ac_spice_dir/include/cspice"
+                        succeeded=yes
+                    fi
+                fi
+            done
+            if test "$succeeded" != "yes" ; then
 
 
 pkg_failed=no
@@ -37093,6 +37126,129 @@ fi
      done
   fi
 
+            fi
+            if test "$succeeded" != "yes" ; then
+
+
+pkg_failed=no
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for spice" >&5
+printf %s "checking for spice... " >&6; }
+
+if test -n "$SPICE_CFLAGS"; then
+    pkg_cv_SPICE_CFLAGS="$SPICE_CFLAGS"
+ elif test -n "$PKG_CONFIG"; then
+    if test -n "$PKG_CONFIG" && \
+    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"spice\""; } >&5
+  ($PKG_CONFIG --exists --print-errors "spice") 2>&5
+  ac_status=$?
+  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
+  test $ac_status = 0; }; then
+  pkg_cv_SPICE_CFLAGS=`$PKG_CONFIG --cflags "spice" 2>/dev/null`
+		      test "x$?" != "x0" && pkg_failed=yes
+else
+  pkg_failed=yes
+fi
+ else
+    pkg_failed=untried
+fi
+if test -n "$SPICE_LIBS"; then
+    pkg_cv_SPICE_LIBS="$SPICE_LIBS"
+ elif test -n "$PKG_CONFIG"; then
+    if test -n "$PKG_CONFIG" && \
+    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"spice\""; } >&5
+  ($PKG_CONFIG --exists --print-errors "spice") 2>&5
+  ac_status=$?
+  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
+  test $ac_status = 0; }; then
+  pkg_cv_SPICE_LIBS=`$PKG_CONFIG --libs "spice" 2>/dev/null`
+		      test "x$?" != "x0" && pkg_failed=yes
+else
+  pkg_failed=yes
+fi
+ else
+    pkg_failed=untried
+fi
+
+
+
+if test $pkg_failed = yes; then
+        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+
+if $PKG_CONFIG --atleast-pkgconfig-version 0.20; then
+        _pkg_short_errors_supported=yes
+else
+        _pkg_short_errors_supported=no
+fi
+        if test $_pkg_short_errors_supported = yes; then
+	        SPICE_PKG_ERRORS=`$PKG_CONFIG --short-errors --print-errors --cflags --libs "spice" 2>&1`
+        else
+	        SPICE_PKG_ERRORS=`$PKG_CONFIG --print-errors --cflags --libs "spice" 2>&1`
+        fi
+	# Put the nasty error message in config.log where it belongs
+	echo "$SPICE_PKG_ERRORS" >&5
+
+	succeeded=no
+elif test $pkg_failed = untried; then
+        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+	succeeded=no
+else
+	SPICE_CFLAGS=$pkg_cv_SPICE_CFLAGS
+	SPICE_LIBS=$pkg_cv_SPICE_LIBS
+        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
+printf "%s\n" "yes" >&6; }
+	succeeded=yes
+fi
+  if test "$succeeded" = "yes"; then
+     if test -z "$SPICE_PREFIX"; then
+        SPICE_PREFIX=`$PKG_CONFIG --variable=prefix "spice" 2>/dev/null`
+     fi
+  fi
+  if test "$succeeded" = "no"; then
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
+       if test -e "$ac_path_tmp/include/cspice/SpiceCK.h" && test -r "$ac_path_tmp/include/cspice/SpiceCK.h"; then
+          SPICE_PREFIX=$ac_path_tmp
+          SPICE_CFLAGS="-I$ac_path_tmp/include/cspice/"
+          if test -e "$ac_path_tmp/lib/libcspice.so"; then
+             SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib/libcspice.dylib"; then
+             SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib/libcspice.a"; then
+             SPICE_LIBS="-L$ac_path_tmp/lib/ -lcspice"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libcspice.so"; then
+             SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libcspice.dylib"; then
+             SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libcspice.a"; then
+             SPICE_LIBS="-L$ac_path_tmp/lib64/ -lcspice"
+             succeeded=yes
+             break;
+          fi
+       fi
+     done
+  fi
+
+            fi
         fi
 	if test "$succeeded" != "yes" -a "x$build_needed_spice" == "xyes" ; then
             build_spice="yes"

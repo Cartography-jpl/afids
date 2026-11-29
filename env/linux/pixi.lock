@@ -15,7 +15,6 @@ environments:
       linux-64:
       - conda: fake-afids-conda-channel/linux-64/afids-carto-1.06-hb0f4dca_2.conda
       - conda: fake-afids-conda-channel/linux-64/itcl-4.2.2-hb0f4dca_4.conda
-      - conda: fake-afids-conda-channel/linux-64/spice-67.0-hb0f4dca_5.conda
       - conda: fake-afids-conda-channel/linux-64/tix-8.4.3-hb0f4dca_5.conda
       - conda: fake-afids-conda-channel/linux-64/vicar-1.14-hb0f4dca_0.conda
       - conda: fake-afids-conda-channel/linux-64/vicar-gdalplugin-1.13-h3c0a5df_0.conda
@@ -54,6 +53,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/capnproto-1.2.0-hfc315d8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cfitsio-4.6.2-ha0b56bc_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-gcc-specs-15.1.0-hc55bae6_5.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/cspice-67-hb03c661_13.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-hd9c7081_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/dbus-1.16.2-h3c4dab8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/expat-2.7.1-hecca717_0.conda
@@ -318,14 +318,6 @@ packages:
   license: LicenseRef-itcl
   size: 178321
   timestamp: 1794683748055
-- conda: fake-afids-conda-channel/linux-64/spice-67.0-hb0f4dca_5.conda
-  subdir: linux-64
-  sha256: 7d5b1700c4c3e5e0f8a7368acd5e1de578a2991fedab1db5de0e592c75f371ec
-  md5: 95e8694e3fa17f9b79529d218289e0b6
-  channel: file://fake-afids-conda-channel
-  license: LicenseRef-spice
-  size: 5997
-  timestamp: 1794683360962
 - conda: fake-afids-conda-channel/linux-64/tix-8.4.3-hb0f4dca_5.conda
   subdir: linux-64
   sha256: e15d72fee904e1fb922a61d37e05ce3d2125d8371cdfa351a0bcd182e7a59eef
@@ -824,6 +816,19 @@ packages:
   license_family: GPL
   size: 33167
   timestamp: 1757042749056
+- conda: https://conda.anaconda.org/conda-forge/linux-64/cspice-67-hb03c661_13.conda
+  sha256: fef6c2d53a269204a5378a23a53e67e1b5e10e683c13341d7670e7812a01563f
+  md5: ba3eb4b9724e8964bb228c7142b3bc1c
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=14
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - cspice >=67,<68.0a0
+  size: 2039603
+  timestamp: 1787279093642
 - conda: https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-hd9c7081_0.conda
   sha256: ee09ad7610c12c7008262d713416d0b58bf365bc38584dce48950025850bdf3f
   md5: cae723309a49399d2949362f4ab5c9e4

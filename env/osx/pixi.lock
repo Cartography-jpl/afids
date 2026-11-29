@@ -16,7 +16,6 @@ environments:
       - conda: fake-afids-conda-channel/noarch/tkheader-8.6-h4616a5c_0.conda
       - conda: fake-afids-conda-channel/osx-arm64/afids-carto-1.06-h60d57d3_0.conda
       - conda: fake-afids-conda-channel/osx-arm64/itcl-4.2.2-h60d57d3_3.conda
-      - conda: fake-afids-conda-channel/osx-arm64/spice-67.0-h60d57d3_3.conda
       - conda: fake-afids-conda-channel/osx-arm64/tix-8.4.3-h60d57d3_4.conda
       - conda: fake-afids-conda-channel/osx-arm64/vicar-1.14-h60d57d3_0.conda
       - conda: fake-afids-conda-channel/osx-arm64/vicar-gdalplugin-1.13-h60d57d3_0.conda
@@ -72,6 +71,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/clangxx_osx-arm64-19.1.7-h07b0088_25.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/compiler-rt-19.1.7-h855ad52_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/compilers-1.11.0-hce30654_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cspice-67-hc919400_13.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cxx-compiler-1.11.0-h88570a1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cyrus-sasl-2.1.28-ha1cbb27_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/expat-2.7.1-hec049ff_0.conda
@@ -299,14 +299,6 @@ packages:
   license: LicenseRef-itcl
   size: 141835
   timestamp: 1759430647797
-- conda: fake-afids-conda-channel/osx-arm64/spice-67.0-h60d57d3_3.conda
-  subdir: osx-arm64
-  sha256: 99fe80db8da0e25638918093a6a856d07eac1e4ff353b923ae7cd91824b72266
-  md5: 1d5d538acb45b5347029020356ddc138
-  channel: file://fake-afids-conda-channel
-  license: LicenseRef-spice
-  size: 5242
-  timestamp: 1759519793275
 - conda: fake-afids-conda-channel/osx-arm64/tix-8.4.3-h60d57d3_4.conda
   subdir: osx-arm64
   sha256: 682907b702cb09ac4d80fc714a6e937271ebfff7360cbf404f96ca1921b82edf
@@ -935,6 +927,18 @@ packages:
   license_family: BSD
   size: 7525
   timestamp: 1753098740763
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/cspice-67-hc919400_13.conda
+  sha256: 446e6135322acfb9d6eeab948b1dfd44b1e0c585131fa0ddcc30bbddfd18dbbb
+  md5: 1db9738167d860e056b2d41aaf4c81da
+  depends:
+  - __osx >=11.0
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - cspice >=67,<68.0a0
+  size: 1579906
+  timestamp: 1787279396861
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cxx-compiler-1.11.0-h88570a1_0.conda
   sha256: 99800d97a3a2ee9920dfc697b6d4c64e46dc7296c78b1b6c746ff1c24dea5e6c
   md5: 043afed05ca5a0f2c18252ae4378bdee
