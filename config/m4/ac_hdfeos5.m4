@@ -47,11 +47,12 @@ if test "x$want_hdfeos5" = "xyes"; then
 	    # Special case, conda doesn't have a pkgconfig for hdfeos5, but
 	    # we want to pick this before anything else. So start by
 	    # searching for that.
-            if test "x$CONDA_PREFIX" != x; then
-	       if test -e "$CONDA_PREFIX/include/HE5_HdfEosDef.h"; then
-	           HDFEOS5_PREFIX="$CONDA_PREFIX"
-		   HDFEOS5_CFLAGS="-I$CONDA_PREFIX/include"
-		   HDFEOS5_LIBS="-R$CONDA_PREFIX/lib -L$CONDA_PREFIX/lib -lhe5_hdfeos -lGctp"
+            AFIDS_SEARCH_DIRS
+            if test "x$afids_conda_prefix" != x; then
+	       if test -e "$afids_conda_prefix/include/HE5_HdfEosDef.h"; then
+	           HDFEOS5_PREFIX="$afids_conda_prefix"
+		   HDFEOS5_CFLAGS="-I$afids_conda_prefix/include"
+		   HDFEOS5_LIBS="-R$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhe5_hdfeos -lGctp"
 		   succeeded=yes
 	       fi
 	    fi

@@ -69,3 +69,32 @@ fixing both the same way.
 In `/ldata/smyth/afids-conda-package`, build afids with `--keep-build` and
 run `claude_notes/leak-scan.sh` (see `claude_notes/linux-build.md` there),
 and grep the build output for `-I/usr` and `-L/usr`.
+
+## Fixed on master (2026-11-28)
+
+New macro `AFIDS_SEARCH_DIRS([system dirs])` (`config/m4/afids_search_dirs.m4`).
+When `CONDA_BUILD` and `PREFIX` are set it sets `afids_search_dirs` to
+`$prefix $PREFIX` and `afids_conda_prefix` to `$PREFIX`. Otherwise it gives the
+old list (`$prefix $CONDA_PREFIX $THIRDPARTY` plus the system directories)
+and sets `afids_conda_prefix` to `$CONDA_PREFIX`.
+
+- `AC_SEARCH_LIB`, `ac_tcl`, `ac_itcl`, `ac_jpeg`, `ac_vicar`,
+  `ac_vicar_gdalplugin`, `ac_afids`, `ac_afids_data`, `ac_afids_python` and
+  `ac_afids_xvd` search `$afids_search_dirs`.
+- `AC_SEARCH_LIB` also accepts a static `lib<name>.a`.
+- The conda special case in `ac_hdfeos.m4`/`ac_hdfeos5.m4` uses
+  `$afids_conda_prefix`.
+- `afids_common.m4`: in a conda build, `PKG_CONFIG_PATH` gets only
+  `${prefix}/lib/pkgconfig:$PREFIX/lib/pkgconfig`. No `/opt/afids_support`,
+  `$THIRDPARTY` or `$CONDA_PREFIX`.
+- tirpc (`configure.ac`): `-I$afids_conda_prefix/include/tirpc`, plus
+  `-I/usr/include/tirpc` only outside a conda build.
+- Program searches (python, swig, doxygen in `$CONDA_PREFIX/bin`) are left
+  as they are, since the tools are in the build env.
+
+Checked by a configure with `CONDA_BUILD=1`, `PREFIX` set to the pixi env and
+`CONDA_PREFIX` set to an empty directory. Everything was found in `$PREFIX`,
+`RPC_CPPFLAGS` had no `/usr`, and nothing mentioned `/opt/afids_support`.
+The recipe workaround (`RPC_CPPFLAGS=` on the make line) can be removed once
+the recipe builds a tag that has this. Then do the leak scan above.
+geocal-repo is taking the same files (session geocal-repo-8a).

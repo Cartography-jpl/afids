@@ -38,7 +38,8 @@ if test "x$want_jpeg" = "xyes"; then
             succeeded=yes
 	    JPEG_PREFIX="$ac_jpeg_path"
         else
-            for ac_jpeg_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /usr /usr/local /opt /opt/local /sw ; do
+            AFIDS_SEARCH_DIRS([/opt/afids_support /usr /usr/local /opt /opt/local /sw])
+            for ac_jpeg_path_tmp in $afids_search_dirs ; do
                   if test -e "$ac_jpeg_path_tmp/include/jpeglib.h" && test -r "$ac_jpeg_path_tmp/include/jpeglib.h"; then
                     succeeded=yes
 	            JPEG_PREFIX="$ac_jpeg_path_tmp"

@@ -126,20 +126,27 @@ AM_CONDITIONAL([HAVE_GCC], [test "$GCC" = yes])
 AM_CONDITIONAL([HAVE_G77], [test `expr "${F77}" : '.*g77'` != "0"])
 
 #=================================================================
-# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file
+# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file.
+# In a conda package build, use only prefix and the host environment
+# $PREFIX, so we don't pick up anything outside of the conda environment
+# (see AFIDS_SEARCH_DIRS).
 #=================================================================
 
 PKG_PROG_PKG_CONFIG
+AFIDS_SEARCH_DIRS
 
-if test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
+if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+  pkg_extra_path=\${prefix}/lib/pkgconfig:$PREFIX/lib/pkgconfig
+  geocal_support_path=${prefix}
+elif test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
   pkg_extra_path=\${prefix}/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=${prefix}
 else
   pkg_extra_path=\${prefix}/lib/pkgconfig:$THIRDPARTY/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=$THIRDPARTY
 fi
-if test "x$CONDA_PREFIX" != x; then
-   pkg_extra_path=$CONDA_PREFIX/lib/pkgconfig:${pkg_extra_path}
+if test "x$afids_conda_prefix" != x; then
+   pkg_extra_path=$afids_conda_prefix/lib/pkgconfig:${pkg_extra_path}
 fi
 if test "x$PKG_CONFIG_PATH" = x; then
   PKG_CONFIG_PATH=$pkg_extra_path

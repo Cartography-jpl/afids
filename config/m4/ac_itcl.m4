@@ -31,7 +31,8 @@ if test "x$build_tcl" = "xno"; then
        fi
     fi
     if test "$succeeded" != "yes"; then
-	  for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids /usr /usr/local /opt /opt/local /sw ; do
+	  AFIDS_SEARCH_DIRS([/opt/afids /usr /usr/local /opt /opt/local /sw])
+	  for ac_path_tmp in $afids_search_dirs ; do
             if test -e "$ac_path_tmp/lib/itcl4.0.4/itcl.tcl"; then
                 ITCL_PREFIX="$ac_path_tmp/lib/itcl4.0.4"
                 succeeded=yes

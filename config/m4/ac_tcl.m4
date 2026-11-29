@@ -41,7 +41,8 @@ if test "x$want_tcl" = "xyes"; then
             fi
             succeeded=yes
         else
-	  for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /usr /usr/local /opt /opt/local /sw ; do
+	  AFIDS_SEARCH_DIRS([/opt/afids_support /usr /usr/local /opt /opt/local /sw])
+	  for ac_path_tmp in $afids_search_dirs ; do
 	    if test -e "$ac_path_tmp/lib/tclConfig.sh"; then
               ac_tcl_path="$ac_path_tmp"
               TCL_LIBS=['`source '"$ac_path_tmp/lib/tclConfig.sh; source $ac_path_tmp/lib/tkConfig.sh;"'echo $$TK_LIBS $$TCL_LIB_SPEC $$TK_LIBS $$TCL_LIBS`'] 

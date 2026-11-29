@@ -42,7 +42,8 @@ if test "x$want_vicar" = "xyes"; then
 	    VICAR_PREFIX="$ac_vicar_path"
             succeeded=yes
         else
-            for ac_vicar_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support ; do
+            AFIDS_SEARCH_DIRS([/opt/afids_support])
+            for ac_vicar_path_tmp in $afids_search_dirs ; do
                   if test -e "$ac_vicar_path_tmp/vicar/tae/bin/taetm" && test -r "$ac_vicar_path_tmp/vicar/tae/bin/taetm"; then
                       VICAR_PREFIX="$ac_vicar_path_tmp"
                       succeeded=yes

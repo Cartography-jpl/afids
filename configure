@@ -33234,7 +33234,10 @@ fi
 
 
 #=================================================================
-# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file
+# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file.
+# In a conda package build, use only prefix and the host environment
+# $PREFIX, so we don't pick up anything outside of the conda environment
+# (see AFIDS_SEARCH_DIRS).
 #=================================================================
 
 
@@ -33370,15 +33373,27 @@ printf "%s\n" "no" >&6; }
 	fi
 fi
 
-if test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY "
+  fi
+
+
+if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+  pkg_extra_path=\${prefix}/lib/pkgconfig:$PREFIX/lib/pkgconfig
+  geocal_support_path=${prefix}
+elif test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
   pkg_extra_path=\${prefix}/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=${prefix}
 else
   pkg_extra_path=\${prefix}/lib/pkgconfig:$THIRDPARTY/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=$THIRDPARTY
 fi
-if test "x$CONDA_PREFIX" != x; then
-   pkg_extra_path=$CONDA_PREFIX/lib/pkgconfig:${pkg_extra_path}
+if test "x$afids_conda_prefix" != x; then
+   pkg_extra_path=$afids_conda_prefix/lib/pkgconfig:${pkg_extra_path}
 fi
 if test "x$PKG_CONFIG_PATH" = x; then
   PKG_CONFIG_PATH=$pkg_extra_path
@@ -35606,7 +35621,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/vicar_rtl/zvproto.h" && test -r "$ac_path_tmp/include/vicar_rtl/zvproto.h"; then
           VICAR_RTL_PREFIX=$ac_path_tmp
           VICAR_RTL_CFLAGS="-I$ac_path_tmp/include/vicar_rtl/"
@@ -35618,12 +35642,20 @@ fi
              VICAR_RTL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libvicar_rtl.a"; then
+             VICAR_RTL_LIBS="-L$ac_path_tmp/lib/ -lvicar_rtl"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.so"; then
              VICAR_RTL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.dylib"; then
              VICAR_RTL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libvicar_rtl.a"; then
+             VICAR_RTL_LIBS="-L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           fi
@@ -35780,7 +35812,16 @@ printf %s "checking for VICAR programs... " >&6; }
 	    VICAR_PREFIX="$ac_vicar_path"
             succeeded=yes
         else
-            for ac_vicar_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support"
+  fi
+
+            for ac_vicar_path_tmp in $afids_search_dirs ; do
                   if test -e "$ac_vicar_path_tmp/vicar/tae/bin/taetm" && test -r "$ac_vicar_path_tmp/vicar/tae/bin/taetm"; then
                       VICAR_PREFIX="$ac_vicar_path_tmp"
                       succeeded=yes
@@ -35925,7 +35966,16 @@ printf %s "checking for AFIDS_XVD programs... " >&6; }
 	    AFIDS_XVD_PREFIX="$ac_afids_xvd_path"
             succeeded=yes
         else
-            for ac_afids_xvd_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids"
+  fi
+
+            for ac_afids_xvd_path_tmp in $afids_search_dirs ; do
                   if test -e "$ac_afids_xvd_path_tmp/bin/xvd" && test -r "$ac_afids_xvd_path_tmp/bin/xvd"; then
                       AFIDS_XVD_PREFIX="$ac_afids_xvd_path_tmp"
                       succeeded=yes
@@ -36170,7 +36220,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/gsl/gsl_blas.h" && test -r "$ac_path_tmp/include/gsl/gsl_blas.h"; then
           GSL_PREFIX=$ac_path_tmp
           GSL_CFLAGS="-I$ac_path_tmp/include/"
@@ -36182,12 +36241,20 @@ fi
              GSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libgsl.a"; then
+             GSL_LIBS="-L$ac_path_tmp/lib/ -lgsl -lgslcblas"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libgsl.so"; then
              GSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.dylib"; then
              GSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libgsl.a"; then
+             GSL_LIBS="-L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           fi
@@ -36397,7 +36464,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/carto/burl.h" && test -r "$ac_path_tmp/include/carto/burl.h"; then
           CARTO_PREFIX=$ac_path_tmp
           CARTO_CFLAGS="-I$ac_path_tmp/include/carto/"
@@ -36409,12 +36485,20 @@ fi
              CARTO_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcarto"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libcarto.a"; then
+             CARTO_LIBS="-L$ac_path_tmp/lib/ -lcarto"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libcarto.so"; then
              CARTO_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcarto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcarto.dylib"; then
              CARTO_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcarto"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libcarto.a"; then
+             CARTO_LIBS="-L$ac_path_tmp/lib64/ -lcarto"
              succeeded=yes
              break;
           fi
@@ -36751,7 +36835,16 @@ printf %s "checking for AFIDS data... " >&6; }
             AFIDS_DATA="$ac_afids_data_path/data"
 	    succeeded=yes
         else
-	   for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids"
+  fi
+
+	   for ac_path_tmp in $afids_search_dirs ; do
                if test -e "$ac_path_tmp/data/vdev"; then
                   AFIDS_DATA="$ac_path_tmp/data"
 	          succeeded=yes
@@ -36958,7 +37051,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/SpiceCK.h" && test -r "$ac_path_tmp/include/SpiceCK.h"; then
           SPICE_PREFIX=$ac_path_tmp
           SPICE_CFLAGS="-I$ac_path_tmp/include/"
@@ -36970,12 +37072,20 @@ fi
              SPICE_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lcspice"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libcspice.a"; then
+             SPICE_LIBS="-L$ac_path_tmp/lib/ -lcspice"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libcspice.so"; then
              SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libcspice.dylib"; then
              SPICE_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lcspice"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libcspice.a"; then
+             SPICE_LIBS="-L$ac_path_tmp/lib64/ -lcspice"
              succeeded=yes
              break;
           fi
@@ -37236,7 +37346,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/hdf.h" && test -r "$ac_path_tmp/include/hdf.h"; then
           HDF4_PREFIX=$ac_path_tmp
           HDF4_CFLAGS="-I$ac_path_tmp/include/"
@@ -37248,12 +37367,20 @@ fi
              HDF4_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lmfhdf -ldf"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libmfhdf.a"; then
+             HDF4_LIBS="-L$ac_path_tmp/lib/ -lmfhdf -ldf"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libmfhdf.so"; then
              HDF4_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libmfhdf.dylib"; then
              HDF4_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lmfhdf -ldf"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libmfhdf.a"; then
+             HDF4_LIBS="-L$ac_path_tmp/lib64/ -lmfhdf -ldf"
              succeeded=yes
              break;
           fi
@@ -37340,7 +37467,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/hdf/hdf.h" && test -r "$ac_path_tmp/include/hdf/hdf.h"; then
           HDF4_PREFIX=$ac_path_tmp
           HDF4_CFLAGS="-I$ac_path_tmp/include/hdf/"
@@ -37352,12 +37488,20 @@ fi
              HDF4_LIBS="-R$ac_path_tmp/lib/hdf/ -L$ac_path_tmp/lib/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/hdf/libmfhdf.a"; then
+             HDF4_LIBS="-L$ac_path_tmp/lib/hdf/ -lmfhdf -ldf"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/hdf/libmfhdf.so"; then
              HDF4_LIBS="-R$ac_path_tmp/lib64/hdf/ -L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/hdf/libmfhdf.dylib"; then
              HDF4_LIBS="-R$ac_path_tmp/lib64/hdf/ -L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/hdf/libmfhdf.a"; then
+             HDF4_LIBS="-L$ac_path_tmp/lib64/hdf/ -lmfhdf -ldf"
              succeeded=yes
              break;
           fi
@@ -37458,7 +37602,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/szlib.h" && test -r "$ac_path_tmp/include/szlib.h"; then
           SZLIB_PREFIX=$ac_path_tmp
           SZLIB_CFLAGS="-I$ac_path_tmp/include/"
@@ -37470,12 +37623,20 @@ fi
              SZLIB_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lsz"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libsz.a"; then
+             SZLIB_LIBS="-L$ac_path_tmp/lib/ -lsz"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libsz.so"; then
              SZLIB_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lsz"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libsz.dylib"; then
              SZLIB_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lsz"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libsz.a"; then
+             SZLIB_LIBS="-L$ac_path_tmp/lib64/ -lsz"
              succeeded=yes
              break;
           fi
@@ -37547,10 +37708,19 @@ printf %s "checking for Hdfeos library... " >&6; }
             HDFEOS_CFLAGS="-I$ac_hdfeos_path/include/hdfeos"
             succeeded=yes
         else
-  	    if test "x$CONDA_PREFIX" != x; then
-	       if test -e "$CONDA_PREFIX/include/HdfEosDef.h"; then
-                  HDFEOS_LIBS="-R$CONDA_PREFIX/lib -L$CONDA_PREFIX/lib -lhdfeos -lGctp"
-                  HDFEOS_CFLAGS="-I$CONDA_PREFIX/include"
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY "
+  fi
+
+            if test "x$afids_conda_prefix" != x; then
+	       if test -e "$afids_conda_prefix/include/HdfEosDef.h"; then
+                  HDFEOS_LIBS="-R$afids_conda_prefix/lib -L$afids_conda_prefix/lib -lhdfeos -lGctp"
+                  HDFEOS_CFLAGS="-I$afids_conda_prefix/include"
                   succeeded=yes
 	       fi
             fi
@@ -37633,7 +37803,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/hdfeos/HdfEosDef.h" && test -r "$ac_path_tmp/include/hdfeos/HdfEosDef.h"; then
           HDFEOS_PREFIX=$ac_path_tmp
           HDFEOS_CFLAGS="-I$ac_path_tmp/include/hdfeos/"
@@ -37645,12 +37824,20 @@ fi
              HDFEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libhdfeos.a"; then
+             HDFEOS_LIBS="-L$ac_path_tmp/lib/ -lhdfeos -lGctp"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.so"; then
              HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.dylib"; then
              HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libhdfeos.a"; then
+             HDFEOS_LIBS="-L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           fi
@@ -37738,7 +37925,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/HdfEosDef.h" && test -r "$ac_path_tmp/include/HdfEosDef.h"; then
           HDFEOS_PREFIX=$ac_path_tmp
           HDFEOS_CFLAGS="-I$ac_path_tmp/include/"
@@ -37750,12 +37946,20 @@ fi
              HDFEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lhdfeos -lGctp"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libhdfeos.a"; then
+             HDFEOS_LIBS="-L$ac_path_tmp/lib/ -lhdfeos -lGctp"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.so"; then
              HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libhdfeos.dylib"; then
              HDFEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libhdfeos.a"; then
+             HDFEOS_LIBS="-L$ac_path_tmp/lib64/ -lhdfeos -lGctp"
              succeeded=yes
              break;
           fi
@@ -38273,7 +38477,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/fftw3.h" && test -r "$ac_path_tmp/include/fftw3.h"; then
           FFTW_PREFIX=$ac_path_tmp
           FFTW_CFLAGS="-I$ac_path_tmp/include/"
@@ -38285,12 +38498,20 @@ fi
              FFTW_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lfftw3"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libfftw3.a"; then
+             FFTW_LIBS="-L$ac_path_tmp/lib/ -lfftw3"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libfftw3.so"; then
              FFTW_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfftw3"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libfftw3.dylib"; then
              FFTW_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lfftw3"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libfftw3.a"; then
+             FFTW_LIBS="-L$ac_path_tmp/lib64/ -lfftw3"
              succeeded=yes
              break;
           fi
@@ -38494,7 +38715,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/tiff.h" && test -r "$ac_path_tmp/include/tiff.h"; then
           TIFF_PREFIX=$ac_path_tmp
           TIFF_CFLAGS="-I$ac_path_tmp/include/"
@@ -38506,12 +38736,20 @@ fi
              TIFF_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -ltiff"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libtiff.a"; then
+             TIFF_LIBS="-L$ac_path_tmp/lib/ -ltiff"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libtiff.so"; then
              TIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -ltiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libtiff.dylib"; then
              TIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -ltiff"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libtiff.a"; then
+             TIFF_LIBS="-L$ac_path_tmp/lib64/ -ltiff"
              succeeded=yes
              break;
           fi
@@ -38716,7 +38954,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/xtiffio.h" && test -r "$ac_path_tmp/include/xtiffio.h"; then
           GEOTIFF_PREFIX=$ac_path_tmp
           GEOTIFF_CFLAGS="-I$ac_path_tmp/include/"
@@ -38728,12 +38975,20 @@ fi
              GEOTIFF_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeotiff"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libgeotiff.a"; then
+             GEOTIFF_LIBS="-L$ac_path_tmp/lib/ -lgeotiff"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libgeotiff.so"; then
              GEOTIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeotiff"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeotiff.dylib"; then
              GEOTIFF_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeotiff"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libgeotiff.a"; then
+             GEOTIFF_LIBS="-L$ac_path_tmp/lib64/ -lgeotiff"
              succeeded=yes
              break;
           fi
@@ -38938,7 +39193,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/openssl/aes.h" && test -r "$ac_path_tmp/include/openssl/aes.h"; then
           OPENSSL_PREFIX=$ac_path_tmp
           OPENSSL_CFLAGS="-I$ac_path_tmp/include/"
@@ -38950,12 +39214,20 @@ fi
              OPENSSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lssl -lcrypto"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libssl.a"; then
+             OPENSSL_LIBS="-L$ac_path_tmp/lib/ -lssl -lcrypto"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libssl.so"; then
              OPENSSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lssl -lcrypto"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libssl.dylib"; then
              OPENSSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lssl -lcrypto"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libssl.a"; then
+             OPENSSL_LIBS="-L$ac_path_tmp/lib64/ -lssl -lcrypto"
              succeeded=yes
              break;
           fi
@@ -39085,7 +39357,16 @@ printf %s "checking for Tcl library... " >&6; }
             fi
             succeeded=yes
         else
-	  for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /usr /usr/local /opt /opt/local /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /usr /usr/local /opt /opt/local /sw"
+  fi
+
+	  for ac_path_tmp in $afids_search_dirs ; do
 	    if test -e "$ac_path_tmp/lib/tclConfig.sh"; then
               ac_tcl_path="$ac_path_tmp"
               TCL_LIBS='`source '"$ac_path_tmp/lib/tclConfig.sh; source $ac_path_tmp/lib/tkConfig.sh;"'echo $$TK_LIBS $$TCL_LIB_SPEC $$TK_LIBS $$TCL_LIBS`'
@@ -39207,7 +39488,16 @@ printf %s "checking for Iticl extension... " >&6; }
        fi
     fi
     if test "$succeeded" != "yes"; then
-	  for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids /usr /usr/local /opt /opt/local /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids /usr /usr/local /opt /opt/local /sw"
+  fi
+
+	  for ac_path_tmp in $afids_search_dirs ; do
             if test -e "$ac_path_tmp/lib/itcl4.0.4/itcl.tcl"; then
                 ITCL_PREFIX="$ac_path_tmp/lib/itcl4.0.4"
                 succeeded=yes
@@ -39443,7 +39733,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/gdal.h" && test -r "$ac_path_tmp/include/gdal.h"; then
           GDAL_PREFIX=$ac_path_tmp
           GDAL_CFLAGS="-I$ac_path_tmp/include/"
@@ -39455,12 +39754,20 @@ fi
              GDAL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgdal"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libgdal.a"; then
+             GDAL_LIBS="-L$ac_path_tmp/lib/ -lgdal"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libgdal.so"; then
              GDAL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgdal"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgdal.dylib"; then
              GDAL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgdal"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libgdal.a"; then
+             GDAL_LIBS="-L$ac_path_tmp/lib64/ -lgdal"
              succeeded=yes
              break;
           fi
@@ -39751,7 +40058,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/geos.h" && test -r "$ac_path_tmp/include/geos.h"; then
           GEOS_PREFIX=$ac_path_tmp
           GEOS_CFLAGS="-I$ac_path_tmp/include/"
@@ -39763,12 +40079,20 @@ fi
              GEOS_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgeos"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libgeos.a"; then
+             GEOS_LIBS="-L$ac_path_tmp/lib/ -lgeos"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libgeos.so"; then
              GEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeos"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgeos.dylib"; then
              GEOS_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgeos"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libgeos.a"; then
+             GEOS_LIBS="-L$ac_path_tmp/lib64/ -lgeos"
              succeeded=yes
              break;
           fi
@@ -39971,7 +40295,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/ecs.h" && test -r "$ac_path_tmp/include/ecs.h"; then
           OGDI_PREFIX=$ac_path_tmp
           OGDI_CFLAGS="-I$ac_path_tmp/include/"
@@ -39983,12 +40316,20 @@ fi
              OGDI_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -logdi"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libogdi.a"; then
+             OGDI_LIBS="-L$ac_path_tmp/lib/ -logdi"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libogdi.so"; then
              OGDI_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -logdi"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libogdi.dylib"; then
              OGDI_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -logdi"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libogdi.a"; then
+             OGDI_LIBS="-L$ac_path_tmp/lib64/ -logdi"
              succeeded=yes
              break;
           fi
@@ -40193,7 +40534,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/proj.h" && test -r "$ac_path_tmp/include/proj.h"; then
           PROJ_PREFIX=$ac_path_tmp
           PROJ_CFLAGS="-I$ac_path_tmp/include/"
@@ -40205,12 +40555,20 @@ fi
              PROJ_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lproj"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libproj.a"; then
+             PROJ_LIBS="-L$ac_path_tmp/lib/ -lproj"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libproj.so"; then
              PROJ_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lproj"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libproj.dylib"; then
              PROJ_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lproj"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libproj.a"; then
+             PROJ_LIBS="-L$ac_path_tmp/lib64/ -lproj"
              succeeded=yes
              break;
           fi
@@ -40415,7 +40773,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/expat.h" && test -r "$ac_path_tmp/include/expat.h"; then
           EXPAT_PREFIX=$ac_path_tmp
           EXPAT_CFLAGS="-I$ac_path_tmp/include/"
@@ -40427,12 +40794,20 @@ fi
              EXPAT_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lexpat"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libexpat.a"; then
+             EXPAT_LIBS="-L$ac_path_tmp/lib/ -lexpat"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libexpat.so"; then
              EXPAT_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lexpat"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libexpat.dylib"; then
              EXPAT_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lexpat"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libexpat.a"; then
+             EXPAT_LIBS="-L$ac_path_tmp/lib64/ -lexpat"
              succeeded=yes
              break;
           fi
@@ -40637,7 +41012,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/openjpeg-2.3/openjpeg.h" && test -r "$ac_path_tmp/include/openjpeg-2.3/openjpeg.h"; then
           OPENJPEG_PREFIX=$ac_path_tmp
           OPENJPEG_CFLAGS="-I$ac_path_tmp/include/openjpeg-2.3/"
@@ -40649,12 +41033,20 @@ fi
              OPENJPEG_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -openjp2"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libopenjp2.a"; then
+             OPENJPEG_LIBS="-L$ac_path_tmp/lib/ -openjp2"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libopenjp2.so"; then
              OPENJPEG_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -openjp2"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libopenjp2.dylib"; then
              OPENJPEG_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -openjp2"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libopenjp2.a"; then
+             OPENJPEG_LIBS="-L$ac_path_tmp/lib64/ -openjp2"
              succeeded=yes
              break;
           fi
@@ -40913,7 +41305,16 @@ printf %s "checking for GDAL VICAR Plugin... " >&6; }
             VICAR_GDALPLUGIN_HOME="$ac_vicar_gdalplugin_path/lib/gdalplugins"
             succeeded=yes
         else
-           for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /sw"
+  fi
+
+           for ac_path_tmp in $afids_search_dirs ; do
              if test -e "$ac_path_tmp/lib/gdalplugins/gdal_vicar.so"; then
                VICAR_GDALPLUGIN_HOME="$ac_path_tmp/lib/gdalplugins"
                succeeded=yes
@@ -41040,12 +41441,31 @@ then :
 
 else case e in #(
   e)
+# Look in the conda environment first. In a conda package build look only
+# there (in $PREFIX, see AFIDS_SEARCH_DIRS), so a missing libtirpc fails
+# rather than quietly using the system headers.
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY "
+  fi
+
+tirpc_cppflags=""
+if test "x$afids_conda_prefix" != x; then
+   tirpc_cppflags="-I$afids_conda_prefix/include/tirpc"
+fi
+if test "x$CONDA_BUILD" = x || test "x$PREFIX" = x; then
+   tirpc_cppflags="$tirpc_cppflags -I/usr/include/tirpc"
+fi
 saved_CPPFLAGS=$CPPFLAGS
-CPPFLAGS="$saved_CPPFLAGS -I$CONDA_PREFIX/include/tirpc -I$PREFIX/include/tirpc -I/usr/include/tirpc "
+CPPFLAGS="$saved_CPPFLAGS $tirpc_cppflags "
 ac_fn_c_check_header_compile "$LINENO" "tirpc/rpc/rpc.h" "ac_cv_header_tirpc_rpc_rpc_h" "$ac_includes_default"
 if test "x$ac_cv_header_tirpc_rpc_rpc_h" = xyes
 then :
-  have_tirpc="yes"; RPC_CPPFLAGS="-I$CONDA_PREFIX/include/tirpc -I$PREFIX/include/tirpc -I/usr/include/tirpc"
+  have_tirpc="yes"; RPC_CPPFLAGS="$tirpc_cppflags"
 fi
 
 CPPFLAGS="$saved_CPPFLAGS"

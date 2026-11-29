@@ -83,10 +83,21 @@ have_tirpc="no"
 RPC_CPPFLAGS=""
 AC_CHECK_HEADER([rpc/rpc.h],,
 [
+# Look in the conda environment first. In a conda package build look only
+# there (in $PREFIX, see AFIDS_SEARCH_DIRS), so a missing libtirpc fails
+# rather than quietly using the system headers.
+AFIDS_SEARCH_DIRS
+tirpc_cppflags=""
+if test "x$afids_conda_prefix" != x; then
+   tirpc_cppflags="-I$afids_conda_prefix/include/tirpc"
+fi
+if test "x$CONDA_BUILD" = x || test "x$PREFIX" = x; then
+   tirpc_cppflags="$tirpc_cppflags -I/usr/include/tirpc"
+fi
 saved_CPPFLAGS=$CPPFLAGS
-CPPFLAGS="$saved_CPPFLAGS -I$CONDA_PREFIX/include/tirpc -I$PREFIX/include/tirpc -I/usr/include/tirpc "
+CPPFLAGS="$saved_CPPFLAGS $tirpc_cppflags "
 AC_CHECK_HEADER([tirpc/rpc/rpc.h],
-		[have_tirpc="yes"; RPC_CPPFLAGS="-I$CONDA_PREFIX/include/tirpc -I$PREFIX/include/tirpc -I/usr/include/tirpc"])
+		[have_tirpc="yes"; RPC_CPPFLAGS="$tirpc_cppflags"])
 CPPFLAGS="$saved_CPPFLAGS"		
 ])
 AM_CONDITIONAL([HAVE_NEW_TIRPC],[test "$have_tirpc" = "yes"])

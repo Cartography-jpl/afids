@@ -47,7 +47,8 @@ if test "x$want_afids_xvd" = "xyes"; then
 	    AFIDS_XVD_PREFIX="$ac_afids_xvd_path"
             succeeded=yes
         else
-            for ac_afids_xvd_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids ; do
+            AFIDS_SEARCH_DIRS([/opt/afids])
+            for ac_afids_xvd_path_tmp in $afids_search_dirs ; do
                   if test -e "$ac_afids_xvd_path_tmp/bin/xvd" && test -r "$ac_afids_xvd_path_tmp/bin/xvd"; then
                       AFIDS_XVD_PREFIX="$ac_afids_xvd_path_tmp"
                       succeeded=yes
